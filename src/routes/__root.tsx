@@ -1,5 +1,7 @@
+/// <reference types="vite/client" />
 import {createRootRoute, HeadContent, Outlet, Scripts} from "@tanstack/react-router"
 import type {ReactNode} from 'react'
+import css from "../styles/app.css?url"
 
 /**
  *
@@ -34,7 +36,16 @@ export const Route = createRootRoute({
                 //
                 title: "Ethan Dankiw's Personal Website",
             },
-        ]
+        ],
+
+        //
+        links: [
+            {
+                //
+                rel: 'stylesheet',
+                href: css
+            }
+        ],
     })
 })
 

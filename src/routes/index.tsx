@@ -5,5 +5,5 @@ export const Route = createFileRoute('/')({
 })
 
 function RouteComponent() {
-    return <div>Hello "/"!</div>
+    return <p>Hello "/"!</p>
 }
