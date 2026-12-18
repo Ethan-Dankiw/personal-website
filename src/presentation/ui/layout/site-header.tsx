@@ -7,7 +7,7 @@ import {cn} from "@/presentation/shadcn/lib/utils";
 /**
  *
  */
-export const HEADER_LINK = cn(buttonVariants({variant: "link"}), "text-primary-foreground", "text-base");
+export const HEADER_LINK = cn(buttonVariants({variant: "link"}), "text-primary-link", "text-base");
 
 /**
  *
@@ -15,11 +15,11 @@ export const HEADER_LINK = cn(buttonVariants({variant: "link"}), "text-primary-f
  */
 export default function SiteHeader(): ReactNode {
     return (
-        <header className={"border-b border-primary bg-chart-4"}>
+        <header className={"border-b bg-background"}>
             <div className={"mx-auto max-w-3xl w-full flex flex-row items-center justify-between p-4"}>
                 {/* Page Name and Links to Home Page */}
                 <section>
-                    <Link to={"/"} className={cn(HEADER_LINK, "text-xl font-bold")}>
+                    <Link to={"/"} className={cn(HEADER_LINK, "text-xl font-bold text-foreground")}>
                         Ethan Dankiw
                     </Link>
                 </section>
@@ -39,7 +39,7 @@ export default function SiteHeader(): ReactNode {
                                 </Link>
                             </li>
                             <li>
-                                <Link to={"/"} className={HEADER_LINK}>
+                                <Link to={"/"} className={cn(HEADER_LINK, "text-secondary-link")}>
                                     Contact
                                 </Link>
                             </li>
