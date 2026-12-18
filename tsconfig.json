@@ -1,6 +1,5 @@
 {
   "$schema": "https://www.schemastore.org/tsconfig",
-
   "compilerOptions": {
     // https://www.typescriptlang.org/tsconfig/#strict
     "strict": true,
@@ -22,5 +21,14 @@
     "forceConsistentCasingInFileNames": true,
     // https://www.typescriptlang.org/tsconfig/#exactOptionalPropertyTypes
     "exactOptionalPropertyTypes": true,
+    // https://www.typescriptlang.org/tsconfig/#baseUrl
+    "baseUrl": ".",
+    // https://www.typescriptlang.org/tsconfig/#baseUrl
+    "paths": {
+      //
+      "@/*": [
+        "./src/*"
+      ]
+    }
   }
 }
