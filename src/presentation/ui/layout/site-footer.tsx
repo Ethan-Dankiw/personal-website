@@ -19,7 +19,7 @@ export default function SiteFooter(): ReactNode {
                 {/* Social Links */}
                 <section className={"flex justify-center bg-footer-1 p-4 w-full"}>
                     <nav>
-                        <ul className={"flex flex-row gap-4"}>
+                        <ul className={"flex flex-row flex-wrap justify-center gap-4"}>
                             <li>
                                 {/* GitHub Profile */}
                                 <a
@@ -51,7 +51,7 @@ export default function SiteFooter(): ReactNode {
                 <section className={"flex justify-center bg-footer-2 p-4 w-full"}>
                     <nav>
                         {/* Legal Links */}
-                        <ul className={"flex flex-row gap-4"}>
+                        <ul className={"flex flex-row flex-wrap justify-center gap-4"}>
                             <li>
                                 {/* Legal */}
                                 <Link to={"/"} className={FOOTER_LINK}>
@@ -85,7 +85,7 @@ export default function SiteFooter(): ReactNode {
 
                 {/* Copyright Information */}
                 <section className={"flex justify-center bg-footer-3 p-4 w-full"}>
-                    <div className={"flex flex-row gap-8 text-footer-foreground"}>
+                    <div className={"flex flex-row flex-wrap justify-center gap-x-8 text-footer-foreground"}>
                         <p>Copyright &copy; 2026 Ethan Dankiw</p>
                         <p>All rights reserved</p>
                     </div>

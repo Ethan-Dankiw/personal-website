@@ -16,10 +16,10 @@ export const Route = createRootRoute({
     component: RootComponent,
 
     //
-    errorComponent: () => <p>Error</p>,
+    errorComponent: () => <p className={"p-16 text-center text-destructive"}>Error</p>,
 
     //
-    notFoundComponent: () => <p>Not found</p>,
+    notFoundComponent: () => <p className={"p-16 text-center text-muted-foreground"}>Not found</p>,
 
     //
     head: () => ({
@@ -71,7 +71,7 @@ function RootShell(props: Readonly<RootShellProps>): ReactNode {
         <head>
             <HeadContent/>
         </head>
-        <body className={"h-screen w-screen"}>
+        <body className={"flex min-h-screen flex-col"}>
         {props.children}
         <Scripts/>
         </body>
