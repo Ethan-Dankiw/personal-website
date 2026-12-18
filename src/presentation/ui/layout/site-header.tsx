@@ -7,7 +7,7 @@ import {cn} from "@/presentation/shadcn/lib/utils";
 /**
  *
  */
-export const HEADER_LINK = cn(buttonVariants({variant: "link"}), "text-primary-link", "text-base");
+export const HEADER_LINK = cn(buttonVariants({variant: "link"}), "text-primary-foreground", "text-base");
 
 /**
  *
@@ -15,7 +15,7 @@ export const HEADER_LINK = cn(buttonVariants({variant: "link"}), "text-primary-l
  */
 export default function SiteHeader(): ReactNode {
     return (
-        <header className={"border-b border-primary bg-primary/30"}>
+        <header className={"border-b border-primary bg-chart-4"}>
             <div className={"mx-auto max-w-3xl w-full flex flex-row items-center justify-between p-4"}>
                 {/* Page Name and Links to Home Page */}
                 <section>
@@ -27,7 +27,7 @@ export default function SiteHeader(): ReactNode {
                 {/* Page Navigation Links */}
                 <section>
                     <nav>
-                        <ul className={"flex gap-2 text-sm text-muted-foreground"}>
+                        <ul className={"flex gap-2 text-sm"}>
                             <li>
                                 <Link to={"/"} className={HEADER_LINK}>
                                     About
