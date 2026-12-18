@@ -67,7 +67,7 @@ function RootShell(props: Readonly<RootShellProps>): ReactNode {
     // Reason: Title is already inside the route properties
     // noinspection HtmlRequiredTitleElement
     return (
-        <html lang={"en"}>
+        <html lang={"en"} className={"dark"}>
         <head>
             <HeadContent/>
         </head>
@@ -90,7 +90,7 @@ function RootComponent(): ReactNode {
             <SiteHeader />
 
             {/* Page Contents */}
-            <main>
+            <main className={"mx-auto w-full max-w-3xl flex-1 px-4 py-16"}>
                 <Outlet/>
             </main>
 

@@ -1,6 +1,7 @@
 import {ReactNode} from "react";
 import {Link} from "@tanstack/react-router";
 import {buttonVariants} from "@/presentation/shadcn/components/ui/button";
+import {cn} from "@/presentation/shadcn/lib/utils";
 
 /**
  *
@@ -9,10 +10,10 @@ import {buttonVariants} from "@/presentation/shadcn/components/ui/button";
 export default function SiteHeader(): ReactNode {
     return (
         <header className={"border-b"}>
-            <div className={"mx-auto max-w-3xl w-full flex items-center justify-between p-4"}>
+            <div className={"mx-auto max-w-3xl w-full flex flex-row items-center justify-between p-4"}>
                 {/* Page Name and Links to Home Page */}
                 <section>
-                    <Link to={"/"} className={buttonVariants({variant: "link"})}>
+                    <Link to={"/"} className={cn("text-base! font-bold!", buttonVariants({variant: "link"}))}>
                         Ethan Dankiw
                     </Link>
                 </section>
