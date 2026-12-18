@@ -1,6 +1,6 @@
 // src/router.tsx
 import {createRouter} from '@tanstack/react-router'
-import {routeTree} from './routeTree.gen'
+import {routeTree} from './route-tree.gen'
 
 export function getRouter() {
     return createRouter({

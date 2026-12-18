@@ -1,7 +1,7 @@
 /// <reference types="vite/client" />
 import {createRootRoute, HeadContent, Link, Outlet, Scripts} from "@tanstack/react-router"
 import type {ReactNode} from 'react'
-import css from "../styles/app.css?url"
+import css from "../../../styles/app.css?url"
 import {buttonVariants} from "@/components/ui/button";
 
 /**
