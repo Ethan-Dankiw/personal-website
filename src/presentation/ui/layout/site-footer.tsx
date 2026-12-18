@@ -1,6 +1,12 @@
 import {ReactNode} from "react";
 import {Link} from "@tanstack/react-router";
 import {buttonVariants} from "@/presentation/shadcn/components/ui/button";
+import {cn} from "@/presentation/shadcn/lib/utils";
+
+/**
+ *
+ */
+export const FOOTER_LINK = cn(buttonVariants({variant: "link"}), "text-link", "text-base");
 
 /**
  *
@@ -8,10 +14,10 @@ import {buttonVariants} from "@/presentation/shadcn/components/ui/button";
  */
 export default function SiteFooter(): ReactNode {
     return (
-        <footer className={"border-t"}>
-            <div className={"mx-auto max-w-4xl w-full flex flex-col gap-8 items-center justify-between p-4"}>
+        <footer className={"border-t border-primary"}>
+            <div className={"flex w-full flex-col"}>
                 {/* Social Links */}
-                <section>
+                <section className={"flex justify-center bg-primary/30 p-4 w-full"}>
                     <nav>
                         <ul className={"flex flex-row gap-4"}>
                             <li>
@@ -20,7 +26,7 @@ export default function SiteFooter(): ReactNode {
                                     href={"https://github.com/ethan-dankiw"}
                                     target={"_blank"}
                                     rel={"noopener noreferrer"}
-                                    className={buttonVariants({variant: "link"})}
+                                    className={FOOTER_LINK}
                                 >
                                     GitHub
                                 </a>
@@ -31,7 +37,7 @@ export default function SiteFooter(): ReactNode {
                                     href={"https://linkedin.com/in/ethan-dankiw"}
                                     target={"_blank"}
                                     rel={"noopener noreferrer"}
-                                    className={buttonVariants({variant: "link"})}
+                                    className={FOOTER_LINK}
                                 >
                                     LinkedIn
                                 </a>
@@ -41,31 +47,31 @@ export default function SiteFooter(): ReactNode {
                 </section>
 
                 {/* Additional Links and Information */}
-                <section>
+                <section className={"flex justify-center bg-primary/60 p-4 w-full"}>
                     <nav>
                         {/* Legal Links */}
                         <ul className={"flex flex-row gap-4"}>
                             <li>
                                 {/* Legal */}
-                                <Link to={"/"} className={buttonVariants({variant: "link"})}>
+                                <Link to={"/"} className={FOOTER_LINK}>
                                     Legal
                                 </Link>
                             </li>
                             <li>
                                 {/* Terms & Conditions */}
-                                <Link to={"/"} className={buttonVariants({variant: "link"})}>
+                                <Link to={"/"} className={FOOTER_LINK}>
                                     Terms & Conditions
                                 </Link>
                             </li>
                             <li>
                                 {/* Privacy Policy */}
-                                <Link to={"/"} className={buttonVariants({variant: "link"})}>
+                                <Link to={"/"} className={FOOTER_LINK}>
                                     Privacy Policy
                                 </Link>
                             </li>
                             <li>
                                 {/* Cookies */}
-                                <Link to={"/"} className={buttonVariants({variant: "link"})}>
+                                <Link to={"/"} className={FOOTER_LINK}>
                                     Cookies
                                 </Link>
                             </li>
@@ -77,8 +83,8 @@ export default function SiteFooter(): ReactNode {
                 </section>
 
                 {/* Copyright Information */}
-                <section>
-                    <div className={"flex flex-row gap-8 text-muted-foreground"}>
+                <section className={"flex justify-center bg-primary/90 p-4 w-full"}>
+                    <div className={"flex flex-row gap-8 text-primary-foreground"}>
                         <p>Copyright &copy; 2026 Ethan Dankiw</p>
                         <p>All rights reserved</p>
                     </div>

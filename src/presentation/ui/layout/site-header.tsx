@@ -3,6 +3,12 @@ import {Link} from "@tanstack/react-router";
 import {buttonVariants} from "@/presentation/shadcn/components/ui/button";
 import {cn} from "@/presentation/shadcn/lib/utils";
 
+
+/**
+ *
+ */
+export const HEADER_LINK = cn(buttonVariants({variant: "link"}), "text-link", "text-base");
+
 /**
  *
  * @constructor
@@ -13,7 +19,7 @@ export default function SiteHeader(): ReactNode {
             <div className={"mx-auto max-w-3xl w-full flex flex-row items-center justify-between p-4"}>
                 {/* Page Name and Links to Home Page */}
                 <section>
-                    <Link to={"/"} className={cn("text-base! font-bold!", buttonVariants({variant: "link"}))}>
+                    <Link to={"/"} className={cn(HEADER_LINK, "text-xl font-bold")}>
                         Ethan Dankiw
                     </Link>
                 </section>
@@ -23,17 +29,17 @@ export default function SiteHeader(): ReactNode {
                     <nav>
                         <ul className={"flex gap-2 text-sm text-muted-foreground"}>
                             <li>
-                                <Link to={"/"} className={buttonVariants({variant: "link"})}>
+                                <Link to={"/"} className={HEADER_LINK}>
                                     About
                                 </Link>
                             </li>
                             <li>
-                                <Link to={"/"} className={buttonVariants({variant: "link"})}>
+                                <Link to={"/"} className={HEADER_LINK}>
                                     Projects
                                 </Link>
                             </li>
                             <li>
-                                <Link to={"/"} className={buttonVariants({variant: "link"})}>
+                                <Link to={"/"} className={HEADER_LINK}>
                                     Contact
                                 </Link>
                             </li>
