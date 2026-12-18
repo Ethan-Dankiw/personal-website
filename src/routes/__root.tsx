@@ -6,7 +6,16 @@ import type {ReactNode} from 'react'
  */
 export const Route = createRootRoute({
     //
-    shellComponent: RootDOM,
+    shellComponent: RootShell,
+
+    //
+    component: RootComponent,
+
+    //
+    errorComponent: () => <p>Error</p>,
+
+    //
+    notFoundComponent: () => <p>Not found</p>,
 
     //
     head: () => ({
@@ -32,14 +41,16 @@ export const Route = createRootRoute({
 /**
  *
  */
-type Props = {
+type RootShellProps = {
     children: ReactNode
 }
 
 /**
  *
+ * @param props
+ * @constructor
  */
-function RootDOM(props: Readonly<Props>): ReactNode {
+function RootShell(props: Readonly<RootShellProps>): ReactNode {
     // Reason: Title is already inside the route properties
     // noinspection HtmlRequiredTitleElement
     return (
@@ -55,4 +66,12 @@ function RootDOM(props: Readonly<Props>): ReactNode {
         </body>
         </html>
     )
+}
+
+/**
+ *
+ * @constructor
+ */
+function RootComponent(): ReactNode {
+    return <Outlet/>
 }
