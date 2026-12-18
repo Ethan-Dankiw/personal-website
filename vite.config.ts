@@ -11,7 +11,13 @@ export default defineConfig({
         tsconfigPaths: true,
     },
     plugins: [
-        tanstackStart(),
+        tanstackStart({
+            router: {
+                entry: "presentation/react/router.tsx",
+                routesDirectory: "presentation/react/routes",
+                generatedRouteTree: "presentation/react/route-tree.gen.ts"
+            }
+        }),
         viteReact(),
         tailwindcss()
     ],
