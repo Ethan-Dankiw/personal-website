@@ -21,9 +21,7 @@
     "forceConsistentCasingInFileNames": true,
     // https://www.typescriptlang.org/tsconfig/#exactOptionalPropertyTypes
     "exactOptionalPropertyTypes": true,
-    // https://www.typescriptlang.org/tsconfig/#baseUrl
-    "baseUrl": ".",
-    // https://www.typescriptlang.org/tsconfig/#baseUrl
+    // https://www.typescriptlang.org/tsconfig/#paths
     "paths": {
       //
       "@/*": [
