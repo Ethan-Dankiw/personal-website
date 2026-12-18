@@ -5,5 +5,11 @@ export const Route = createFileRoute('/')({
 })
 
 function RouteComponent() {
-    return <p>Hello "/"!</p>
+    // Hero Section
+    return (
+        <section>
+            <h1></h1>
+            <p></p>
+        </section>
+    )
 }
