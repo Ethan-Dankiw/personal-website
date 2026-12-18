@@ -6,7 +6,7 @@ import {cn} from "@/presentation/shadcn/lib/utils";
 /**
  *
  */
-export const FOOTER_LINK = cn(buttonVariants({variant: "link"}), "text-primary-link", "text-base");
+export const FOOTER_LINK = cn(buttonVariants({variant: "link"}), "text-primary-foreground", "text-base");
 
 /**
  *
