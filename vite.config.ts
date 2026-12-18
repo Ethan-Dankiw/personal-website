@@ -13,9 +13,9 @@ export default defineConfig({
     plugins: [
         tanstackStart({
             router: {
-                entry: "presentation/react/router.tsx",
-                routesDirectory: "presentation/react/routes",
-                generatedRouteTree: "presentation/react/route-tree.gen.ts"
+                entry: "presentation/tanstack/router/router.tsx",
+                routesDirectory: "presentation/tanstack/router/routes",
+                generatedRouteTree: "presentation/tanstack/router/route-tree.gen.ts"
             }
         }),
         viteReact(),
