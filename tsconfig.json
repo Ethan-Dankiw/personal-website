@@ -1,0 +1,26 @@
+{
+  "$schema": "https://www.schemastore.org/tsconfig",
+
+  "compilerOptions": {
+    // https://www.typescriptlang.org/tsconfig/#strict
+    "strict": true,
+    // https://www.typescriptlang.org/tsconfig/#jsx
+    "jsx": "react-jsx",
+    // https://www.typescriptlang.org/tsconfig/#target
+    "target": "ES2025",
+    // https://www.typescriptlang.org/tsconfig/#module
+    "module": "ESNext",
+    // https://www.typescriptlang.org/tsconfig/#moduleResolution
+    "moduleResolution": "bundler",
+    // https://www.typescriptlang.org/tsconfig/#skipLibCheck
+    "skipLibCheck": true,
+    // https://www.typescriptlang.org/tsconfig/#strictNullChecks
+    "strictNullChecks": true,
+    // https://www.typescriptlang.org/tsconfig/#esModuleInterop
+    "esModuleInterop": true,
+    // https://www.typescriptlang.org/tsconfig/#forceConsistentCasingInFileNames
+    "forceConsistentCasingInFileNames": true,
+    // https://www.typescriptlang.org/tsconfig/#exactOptionalPropertyTypes
+    "exactOptionalPropertyTypes": true,
+  }
+}
