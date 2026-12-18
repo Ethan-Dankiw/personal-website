@@ -6,7 +6,7 @@ import {cn} from "@/presentation/shadcn/lib/utils";
 /**
  *
  */
-export const FOOTER_LINK = cn(buttonVariants({variant: "link"}), "text-link", "text-base");
+export const FOOTER_LINK = cn(buttonVariants({variant: "link"}), "text-primary-link", "text-base");
 
 /**
  *
@@ -17,7 +17,7 @@ export default function SiteFooter(): ReactNode {
         <footer className={"border-t border-primary"}>
             <div className={"flex w-full flex-col"}>
                 {/* Social Links */}
-                <section className={"flex justify-center bg-primary/30 p-4 w-full"}>
+                <section className={"flex justify-center bg-chart-2 p-4 w-full"}>
                     <nav>
                         <ul className={"flex flex-row gap-4"}>
                             <li>
@@ -47,7 +47,8 @@ export default function SiteFooter(): ReactNode {
                 </section>
 
                 {/* Additional Links and Information */}
-                <section className={"flex justify-center bg-primary/60 p-4 w-full"}>
+                {/*<section className={"flex justify-center bg-primary/60 p-4 w-full"}>*/}
+                <section className={"flex justify-center bg-chart-3 p-4 w-full"}>
                     <nav>
                         {/* Legal Links */}
                         <ul className={"flex flex-row gap-4"}>
@@ -83,8 +84,8 @@ export default function SiteFooter(): ReactNode {
                 </section>
 
                 {/* Copyright Information */}
-                <section className={"flex justify-center bg-primary/90 p-4 w-full"}>
-                    <div className={"flex flex-row gap-8 text-primary-foreground"}>
+                <section className={"flex justify-center bg-chart-5 p-4 w-full"}>
+                    <div className={"flex flex-row gap-8 text-secondary-link"}>
                         <p>Copyright &copy; 2026 Ethan Dankiw</p>
                         <p>All rights reserved</p>
                     </div>
