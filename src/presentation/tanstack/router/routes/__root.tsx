@@ -4,6 +4,7 @@ import type {ReactNode} from 'react'
 import css from "@/presentation/styles/app.css?url"
 import SiteHeader from "@/presentation/ui/layout/site-header";
 import SiteFooter from "@/presentation/ui/layout/site-footer";
+import NotFound from "@/presentation/ui/layout/not-found";
 
 /**
  *
@@ -19,7 +20,7 @@ export const Route = createRootRoute({
     errorComponent: () => <p className={"p-16 text-center text-destructive"}>Error</p>,
 
     //
-    notFoundComponent: () => <p className={"p-16 text-center text-muted-foreground"}>Not found</p>,
+    notFoundComponent: () => <NotFound />,
 
     //
     head: () => ({
