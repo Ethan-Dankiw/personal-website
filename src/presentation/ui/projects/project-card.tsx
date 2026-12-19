@@ -26,7 +26,7 @@ type Props = {
 
 export default function ProjectCard(props: Readonly<Props>): ReactNode {
     return (
-        <Card className={"shadow-md"}>
+        <Card className={"shadow-md ring-2 ring-border"}>
             <CardHeader className={"min-h-8 content-center items-center"}>
                 <CardTitle>{props.project.name}</CardTitle>
                 {props.project.link && (
@@ -47,13 +47,13 @@ export default function ProjectCard(props: Readonly<Props>): ReactNode {
 
             {/* Project Image */}
             <CardContent>
-                <div className={"aspect-video w-full"}>
+                <div className={"aspect-video w-full rounded-lg"}>
                     <ProjectImage image={props.project.image}/>
                 </div>
             </CardContent>
 
             {/* Expandable Details */}
-            <CardFooter className={"py-0"}>
+            <CardFooter className={"border-t-2 py-0"}>
                 <Accordion>
                     <AccordionItem value={"details"}>
                         <AccordionTrigger className={"cursor-pointer"}>Details</AccordionTrigger>

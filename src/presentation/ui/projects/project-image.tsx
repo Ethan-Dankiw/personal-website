@@ -26,7 +26,7 @@ export default function ProjectImage(props: Readonly<Props>): ReactNode {
     // No image, or an empty list of images
     if (!props.image || ("length" in props.image && props.image.length === 0)) {
         // return <Skeleton className={"size-full rounded-lg border"}/>
-        return <div className={"size-full bg-muted/50 border border-muted rounded-lg"}></div>
+        return <div className={"size-full bg-muted/50 border-2 border-muted rounded-lg"}></div>
     }
 
     // Single image
@@ -65,11 +65,11 @@ function ImageCarousel(props: Readonly<{ screenshots: readonly ProjectScreenshot
     }, [api])
 
     return (
-        <Carousel opts={{loop: true}} plugins={[autoplay]} setApi={setApi} className={"group"}>
+        <Carousel opts={{loop: true}} plugins={[autoplay]} setApi={setApi} className={"group rounded-lg"}>
             <CarouselContent>
                 {props.screenshots.map(screenshot => (
                     <CarouselItem key={screenshot.source}>
-                        <div className={"aspect-video w-full"}>
+                        <div className={"aspect-video w-full rounded-lg"}>
                             <ZoomableImage screenshot={screenshot}/>
                         </div>
                     </CarouselItem>
@@ -103,12 +103,12 @@ function ImageCarousel(props: Readonly<{ screenshots: readonly ProjectScreenshot
 }
 
 /** Draw the whole image within its frame, and show it larger when clicked */
-function ZoomableImage(props: Readonly<{ screenshot: ProjectScreenshot }>): ReactNode {
+function  ZoomableImage(props: Readonly<{ screenshot: ProjectScreenshot }>): ReactNode {
     return (
         <Dialog>
             <DialogTrigger
                 aria-label={`Enlarge ${props.screenshot.title}`}
-                className={"relative block size-full cursor-zoom-in overflow-hidden rounded-lg bg-muted/50 outline-none after:pointer-events-none after:absolute after:inset-0 after:rounded-lg after:border after:border-muted focus-visible:after:border-ring focus-visible:after:ring-3 focus-visible:after:ring-ring/50 focus-visible:after:ring-inset"}
+                className={"relative block size-full cursor-zoom-in overflow-hidden rounded-lg bg-muted/50 outline-none after:pointer-events-none after:absolute after:inset-0 after:rounded-lg after:border-2 after:border-muted focus-visible:after:border-ring focus-visible:after:ring-3 focus-visible:after:ring-ring/50 focus-visible:after:ring-inset"}
             >
                 <img src={props.screenshot.source} alt={""} className={"size-full object-contain"}/>
             </DialogTrigger>
@@ -118,7 +118,7 @@ function ZoomableImage(props: Readonly<{ screenshot: ProjectScreenshot }>): Reac
                 <DialogHeader className={"w-0 min-w-full pr-8"}>
                     <DialogTitle>{props.screenshot.title}</DialogTitle>
                 </DialogHeader>
-                <div className={"bg-card shadow-md"}>
+                <div className={"bg-card shadow-md rounded-lg"}>
                     <img src={props.screenshot.source} alt={props.screenshot.title} className={"mx-auto max-h-[80vh] max-w-full object-contain"}/>
                 </div>
                 {/* The footer reaches past the padding on both sides, hence the extra 2rem */}
