@@ -1,5 +1,3 @@
-import {read} from "node:fs";
-
 export type Project = {
     readonly name: string;
     readonly description: string;
