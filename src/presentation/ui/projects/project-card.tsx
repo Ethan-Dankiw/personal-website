@@ -12,6 +12,7 @@ import {Badge} from "@/presentation/shadcn/components/ui/badge";
 import {buttonVariants} from "@/presentation/shadcn/components/ui/button";
 import {SquareArrowUpRightExit} from "lucide-react";
 import {Skeleton} from "@/presentation/shadcn/components/ui/skeleton";
+import {cn} from "@/presentation/shadcn/lib/utils";
 
 type Props = {
     project: Project
@@ -19,7 +20,7 @@ type Props = {
 
 export default function ProjectCard(props: Readonly<Props>): ReactNode {
     return (
-        <Card>
+        <Card className={"shadow-md"}>
             <CardHeader>
                 <CardTitle>{props.project.name}</CardTitle>
                 <CardDescription>{props.project.description}</CardDescription>
@@ -29,14 +30,14 @@ export default function ProjectCard(props: Readonly<Props>): ReactNode {
                     {props.project.image ? (
                         <img src={props.project.image} alt={""}/>
                     ) : (
-                        <Skeleton className={"w-full h-full"}/>
+                        <Skeleton className={"w-full h-full border rounded-md"}/>
                     )}
                 </div>
             </CardContent>
             <CardFooter className={"justify-between"}>
                 <div className={"flex flex-row flex-wrap gap-2"}>
                     {props.project.tags.map(tag => (
-                        <Badge key={tag} variant={"secondary"} className={"lowercase"}>{tag}</Badge>
+                        <Badge key={tag} variant={"secondary"} className={"capitalize"}>{tag}</Badge>
                     ))}
                 </div>
 
@@ -45,7 +46,7 @@ export default function ProjectCard(props: Readonly<Props>): ReactNode {
                     href={props.project.link}
                     target={"_blank"}
                     rel={"noopener noreferrer"}
-                    className={buttonVariants({variant: "default"})}
+                    className={cn(buttonVariants({variant: "default"}), "border-primary-border")}
                 >
                     <SquareArrowUpRightExit/>
                     <span>View Project</span>
