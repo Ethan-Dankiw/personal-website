@@ -2,13 +2,14 @@ import {ReactNode} from "react";
 import {Link} from "@tanstack/react-router";
 import {buttonVariants} from "@/presentation/shadcn/components/ui/button";
 import {cn} from "@/presentation/shadcn/lib/utils";
+import {ACTIVE_UNDERLINE, ANIMATED_UNDERLINE} from "@/presentation/ui/layout/link-styles";
 import {ThemeMenu} from "@/presentation/ui/theme/theme-menu";
 
 
 /**
  *
  */
-export const HEADER_LINK = cn(buttonVariants({variant: "link"}), "text-primary-link", "text-base");
+export const HEADER_LINK = cn(buttonVariants({variant: "link"}), "text-primary-link", "text-base", ANIMATED_UNDERLINE);
 
 /**
  *
@@ -30,17 +31,17 @@ export default function SiteHeader(): ReactNode {
                     <nav>
                         <ul className={"flex gap-2 text-sm"}>
                             <li>
-                                <Link to={"/"} className={HEADER_LINK}>
+                                <Link to={"/"} activeOptions={{exact: true}} className={cn(HEADER_LINK, ACTIVE_UNDERLINE)}>
                                     About
                                 </Link>
                             </li>
                             <li>
-                                <Link to={"/projects"} className={HEADER_LINK}>
+                                <Link to={"/projects"} activeOptions={{exact: true}} className={cn(HEADER_LINK, ACTIVE_UNDERLINE)}>
                                     Projects
                                 </Link>
                             </li>
                             <li>
-                                <Link to={"/contact"} className={cn(HEADER_LINK, "text-secondary-link")}>
+                                <Link to={"/contact"} activeOptions={{exact: true}} className={cn(HEADER_LINK, "text-secondary-link", ACTIVE_UNDERLINE)}>
                                     Contact
                                 </Link>
                             </li>

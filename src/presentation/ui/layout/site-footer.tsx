@@ -5,11 +5,12 @@ import {cn} from "@/presentation/shadcn/lib/utils";
 import GithubIcon from "@/presentation/ui/icons/github-icon";
 import LinkedinIcon from "@/presentation/ui/icons/linkedin-logo";
 import {Mail} from "lucide-react";
+import {ANIMATED_UNDERLINE} from "@/presentation/ui/layout/link-styles";
 
 /**
  *
  */
-export const FOOTER_LINK = cn(buttonVariants({variant: "link"}), "text-footer-foreground", "text-base")
+export const FOOTER_LINK = cn(buttonVariants({variant: "link"}), "text-footer-foreground", "text-base", ANIMATED_UNDERLINE)
 
 /**
  *
