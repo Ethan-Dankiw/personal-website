@@ -2,11 +2,15 @@ import {ReactNode} from "react";
 import {Link} from "@tanstack/react-router";
 import {buttonVariants} from "@/presentation/shadcn/components/ui/button";
 import {cn} from "@/presentation/shadcn/lib/utils";
+import GithubIcon from "@/presentation/ui/icons/github-icon";
+import LinkedinIcon from "@/presentation/ui/icons/linkedin-logo";
 
 /**
  *
  */
-export const FOOTER_LINK = cn(buttonVariants({variant: "link"}), "text-footer-foreground", "text-base");
+export const FOOTER_LINK = (variant: "default" | "destructive" | "ghost" | "link" | "outline" | "secondary" | "tertiary") => {
+    return cn(buttonVariants({variant: variant}), "text-footer-foreground", "text-base")
+};
 
 /**
  *
@@ -26,9 +30,10 @@ export default function SiteFooter(): ReactNode {
                                     href={"https://github.com/ethan-dankiw"}
                                     target={"_blank"}
                                     rel={"noopener noreferrer"}
-                                    className={FOOTER_LINK}
+                                    className={FOOTER_LINK("outline")}
                                 >
-                                    GitHub
+                                    <GithubIcon/>
+                                    <span>ethan-dankiw</span>
                                 </a>
                             </li>
                             <li>
@@ -37,9 +42,10 @@ export default function SiteFooter(): ReactNode {
                                     href={"https://linkedin.com/in/ethan-dankiw"}
                                     target={"_blank"}
                                     rel={"noopener noreferrer"}
-                                    className={FOOTER_LINK}
+                                    className={FOOTER_LINK("outline")}
                                 >
-                                    LinkedIn
+                                    <LinkedinIcon/>
+                                    <span>ethan-dankiw</span>
                                 </a>
                             </li>
                         </ul>
@@ -54,25 +60,25 @@ export default function SiteFooter(): ReactNode {
                         <ul className={"flex flex-row flex-wrap justify-center gap-4"}>
                             <li>
                                 {/* Legal */}
-                                <Link to={"/"} className={FOOTER_LINK}>
+                                <Link to={"/"} className={FOOTER_LINK("link")}>
                                     Legal
                                 </Link>
                             </li>
                             <li>
                                 {/* Terms & Conditions */}
-                                <Link to={"/"} className={FOOTER_LINK}>
+                                <Link to={"/"} className={FOOTER_LINK("link")}>
                                     Terms & Conditions
                                 </Link>
                             </li>
                             <li>
                                 {/* Privacy Policy */}
-                                <Link to={"/"} className={FOOTER_LINK}>
+                                <Link to={"/"} className={FOOTER_LINK("link")}>
                                     Privacy Policy
                                 </Link>
                             </li>
                             <li>
                                 {/* Cookies */}
-                                <Link to={"/"} className={FOOTER_LINK}>
+                                <Link to={"/"} className={FOOTER_LINK("link")}>
                                     Cookies
                                 </Link>
                             </li>
