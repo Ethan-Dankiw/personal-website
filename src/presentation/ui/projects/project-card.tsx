@@ -26,7 +26,7 @@ type Props = {
 export default function ProjectCard(props: Readonly<Props>): ReactNode {
     return (
         <Card className={"shadow-md"}>
-            <CardHeader className={"min-h-8 items-center"}>
+            <CardHeader className={"min-h-8 content-center items-center"}>
                 <CardTitle>{props.project.name}</CardTitle>
                 {props.project.link && (
                     <CardAction className={"row-span-1 self-center"}>
