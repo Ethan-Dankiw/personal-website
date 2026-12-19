@@ -46,7 +46,7 @@ export default function HomeHeroSection(): ReactNode {
                 </Link>
 
                 {/* Goto Contacts Page */}
-                <Link to={"/"} className={cn(buttonVariants({variant: "tertiary", size: "lg"}), "gap-2")}>
+                <Link to={"/contact"} className={cn(buttonVariants({variant: "tertiary", size: "lg"}), "gap-2")}>
                     <Mail/>
                     <span>Contact</span>
                 </Link>

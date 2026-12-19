@@ -40,7 +40,7 @@ export default function SiteHeader(): ReactNode {
                                 </Link>
                             </li>
                             <li>
-                                <Link to={"/"} className={cn(HEADER_LINK, "text-secondary-link")}>
+                                <Link to={"/contact"} className={cn(HEADER_LINK, "text-secondary-link")}>
                                     Contact
                                 </Link>
                             </li>
