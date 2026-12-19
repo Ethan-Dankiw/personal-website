@@ -2,6 +2,7 @@ import {ReactNode} from "react";
 import {Link} from "@tanstack/react-router";
 import {buttonVariants} from "@/presentation/shadcn/components/ui/button";
 import {cn} from "@/presentation/shadcn/lib/utils";
+import {ThemeMenu} from "@/presentation/ui/theme/theme-menu";
 
 
 /**
@@ -25,7 +26,7 @@ export default function SiteHeader(): ReactNode {
                 </section>
 
                 {/* Page Navigation Links */}
-                <section>
+                <section className={"flex items-center gap-2"}>
                     <nav>
                         <ul className={"flex gap-2 text-sm"}>
                             <li>
@@ -45,6 +46,9 @@ export default function SiteHeader(): ReactNode {
                             </li>
                         </ul>
                     </nav>
+
+                    {/* Theme Choice */}
+                    <ThemeMenu/>
                 </section>
             </div>
         </header>

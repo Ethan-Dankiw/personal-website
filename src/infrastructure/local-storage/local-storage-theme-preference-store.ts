@@ -4,7 +4,7 @@ import type {ThemePreferenceStore} from "@/application/theme/theme-preference-st
 import {ThemePreferenceStoreError} from "@/application/theme/theme-preference-store-error";
 
 /** Represents the key the theme preference is stored under */
-const THEME_PREFERENCE_KEY = "theme-preference";
+export const THEME_PREFERENCE_KEY = "theme-preference";
 
 /** Define the implementation for keeping the theme preference in local storage */
 export class LocalStorageThemePreferenceStore implements ThemePreferenceStore {

@@ -1,5 +1,5 @@
 /// <reference types="vite/client" />
-import {createRootRoute, HeadContent, Outlet, Scripts} from "@tanstack/react-router"
+import {createRootRoute, HeadContent, Outlet, ScriptOnce, Scripts} from "@tanstack/react-router"
 import type {ReactNode} from 'react'
 import css from "@/presentation/styles/app.css?url"
 import SiteHeader from "@/presentation/ui/layout/site-header";
@@ -7,7 +7,14 @@ import SiteFooter from "@/presentation/ui/layout/site-footer";
 import NotFoundComponent from "@/presentation/ui/layout/not-found-component";
 import ErrorComponent from "@/presentation/ui/layout/error-component";
 import {ThemeProvider} from "@/presentation/ui/theme/theme-provider";
-import {LocalStorageThemePreferenceStore} from "@/infrastructure/local-storage/local-storage-theme-preference-store";
+import {getThemeScript} from "@/presentation/ui/theme/theme-script";
+import {
+    LocalStorageThemePreferenceStore,
+    THEME_PREFERENCE_KEY,
+} from "@/infrastructure/local-storage/local-storage-theme-preference-store";
+
+/** Represents the place the theme preference is kept, created once for the application */
+const store = new LocalStorageThemePreferenceStore(() => window.localStorage);
 
 /**
  *
@@ -68,15 +75,14 @@ type RootShellProps = {
  * @constructor
  */
 function RootShell(props: Readonly<RootShellProps>): ReactNode {
-    //
-    const store = new LocalStorageThemePreferenceStore(() => window.localStorage);
-
     // Reason: Title is already inside the route properties
     // noinspection HtmlRequiredTitleElement
     return (
         <html lang={"en"} suppressHydrationWarning={true}>
         <head>
             <HeadContent/>
+            {/* Colour the page before the first paint */}
+            <ScriptOnce>{getThemeScript(THEME_PREFERENCE_KEY)}</ScriptOnce>
         </head>
         <body className={"flex min-h-screen flex-col"}>
         <ThemeProvider store={store}>

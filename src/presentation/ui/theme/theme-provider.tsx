@@ -68,7 +68,8 @@ export function ThemeProvider(props: Readonly<ThemeProviderProps>): React.ReactN
         }
 
         document.documentElement.classList.toggle("dark", theme === "dark");
-    }, [theme, systemTheme]);
+        document.documentElement.setAttribute("data-theme-preference", preference);
+    }, [theme, systemTheme, preference]);
 
     // Change the preference and keep it for the next visit
     const setPreference = React.useCallback((next: ThemePreference) => {
