@@ -67,8 +67,22 @@ export function ThemeProvider(props: Readonly<ThemeProviderProps>): React.ReactN
             return;
         }
 
-        document.documentElement.classList.toggle("dark", theme === "dark");
-        document.documentElement.setAttribute("data-theme-preference", preference);
+        const root = document.documentElement;
+        const dark = theme === "dark";
+        const colour = () => root.classList.toggle("dark", dark);
+
+        root.setAttribute("data-theme-preference", preference);
+
+        // Crossfade only a visible change, in a browser that can, for a visitor who accepts motion
+        const fade = root.classList.contains("dark") !== dark
+            && "startViewTransition" in document
+            && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        if (fade) {
+            document.startViewTransition(colour);
+        } else {
+            colour();
+        }
     }, [theme, systemTheme, preference]);
 
     // Change the preference and keep it for the next visit

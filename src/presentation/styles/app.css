@@ -162,6 +162,12 @@
     --footer-foreground: oklch(0.96 0.018 305);
 }
 
+/* Set how long the crossfade between themes takes */
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: 300ms;
+}
+
 @layer base {
     /* Match the scrollbars and form controls to the theme */
     :root {
