@@ -19,7 +19,7 @@ type Appearance = {
     readonly icon: ReactNode;
     readonly variant: NonNullable<Parameters<typeof buttonVariants>[0]>["variant"];
     readonly action: string;
-    readonly copyLabel: string;
+    readonly label: string;
     /** How the link opens, where an email link hands over to the mail program instead */
     readonly anchor: ComponentProps<"a">;
 }
@@ -29,9 +29,9 @@ const NEW_TAB = {target: "_blank", rel: "noopener noreferrer"} as const
 
 /** Every kind must be listed, so a new one fails the type check until it is drawn */
 const APPEARANCES: Record<ContactKind, Appearance> = {
-    email: {icon: <Mail/>, variant: "default", action: "Send an email", copyLabel: "Copy email address", anchor: {}},
-    linkedin: {icon: <LinkedinIcon/>, variant: "secondary", action: "View profile", copyLabel: "Copy username", anchor: NEW_TAB},
-    github: {icon: <GithubIcon/>, variant: "tertiary", action: "Browse repositories", copyLabel: "Copy username", anchor: NEW_TAB},
+    email: {icon: <Mail/>, variant: "default", action: "Send an email", label: "email address", anchor: {}},
+    linkedin: {icon: <LinkedinIcon/>, variant: "secondary", action: "View profile", label: "username", anchor: NEW_TAB},
+    github: {icon: <GithubIcon/>, variant: "tertiary", action: "Browse repositories", label: "username", anchor: NEW_TAB},
 }
 
 type Props = {
@@ -63,7 +63,7 @@ export default function ContactCard(props: Readonly<Props>): ReactNode {
                 >
                     {appearance.action}
                 </a>
-                <CopyButton text={props.contact.handle} label={appearance.copyLabel}/>
+                <CopyButton text={props.contact.handle} label={appearance.label}/>
             </CardContent>
         </Card>
     )

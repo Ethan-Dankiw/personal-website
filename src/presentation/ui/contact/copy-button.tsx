@@ -31,7 +31,7 @@ export default function CopyButton(props: Readonly<Props>): ReactNode {
     }
 
     const {icon, label} = {
-        idle: {icon: <Copy/>, label: props.label},
+        idle: {icon: <Copy/>, label: `Copy ${props.label}`},
         copied: {icon: <Check/>, label: "Copied"},
         failed: {icon: <X/>, label: "Could not copy"},
     }[outcome]
