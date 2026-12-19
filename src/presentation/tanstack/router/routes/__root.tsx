@@ -50,7 +50,7 @@ export const Route = createRootRoute({
             },
             {
                 //
-                title: "Ethan Dankiw's Personal Website",
+                title: "Ethan Dankiw",
             },
         ],
 
@@ -60,6 +60,12 @@ export const Route = createRootRoute({
                 //
                 rel: 'stylesheet',
                 href: css
+            },
+            {
+                //
+                rel: 'icon',
+                type: 'image/svg+xml',
+                href: '/favicon.svg'
             }
         ],
     })
