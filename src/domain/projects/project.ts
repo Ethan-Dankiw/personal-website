@@ -4,5 +4,5 @@ export type Project = {
     readonly description: string;
     readonly image?: string | readonly string[];
     readonly tags: readonly string[];
-    readonly link: string;
+    readonly link?: string;
 }

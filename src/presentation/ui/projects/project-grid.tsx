@@ -3,7 +3,7 @@ import {Project} from "@/domain/projects/project";
 import ProjectCard from "@/presentation/ui/projects/project-card";
 
 type Props = {
-    projects: Project[]
+    projects: readonly Project[]
 }
 
 export default function ProjectGrid(props: Readonly<Props>): ReactNode {

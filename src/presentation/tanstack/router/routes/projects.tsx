@@ -1,5 +1,4 @@
 import {createFileRoute} from '@tanstack/react-router'
-import ProjectCard from "@/presentation/ui/projects/project-card";
 import {Project} from "@/domain/projects/project";
 import ProjectGrid from "@/presentation/ui/projects/project-grid";
 
@@ -7,29 +6,76 @@ export const Route = createFileRoute('/projects')({
     component: RouteComponent,
 })
 
-const newProject = (image?: Project["image"]): Project => {
-    //
-    return {
-        identifier: crypto.randomUUID(),
+/**
+ * The projects being displayed on the website
+ *
+ * A project with a private repository has no link
+ */
+const PROJECTS: readonly Project[] = [
+    {
+        identifier: "rust-minecraft",
         name: "Rust Minecraft",
-        description: "Minecraft developed in Rust",
-        link: "https://github.com/Ethan-Dankiw/RustMinecraft",
-        tags: ["rust", "vulkan"],
-        ...(image !== undefined && {image})
-    } satisfies Project
-}
+        description: "A Minecraft clone written in Rust, to be rendered with Vulkan. Built with domain-driven design and a hexagonal architecture, and still at an early stage.",
+        tags: ["rust", "vulkan", "in-progress"],
+    },
+    {
+        identifier: "time-keeper",
+        name: "TimeKeeper",
+        description: "A command line time tracker that records elapsed time as auditable timestamps. It runs any number of timers at once, and their history can be inspected, corrected and checked for tampering.",
+        tags: ["rust", "cli", "in-progress"],
+    },
+    {
+        identifier: "big-integer",
+        name: "BigInteger",
+        description: "A big integer that bit packs 4-bit digits into bytes, shorts, ints and longs, using the longest match first. For example, 6 digits are stored in a short (4 digits) and a byte (2 digits).",
+        tags: ["java", "bit packing", "in-progress"],
+    },
+    {
+        identifier: "rust-hotkey",
+        name: "RustHotkey",
+        description: "A successor to RustMacro with a better project design. Heavily in progress.",
+        tags: ["rust", "cli", "in-progress"],
+    },
+    {
+        identifier: "mocha",
+        name: "MochA",
+        description: "An AI mock interview simulator, built with a team at UniHack 2026. It follows your live code while conducting a voice interview, then scores your performance.",
+        link: "https://github.com/Ethan-Dankiw/MochA",
+        tags: ["typescript", "next.js", "ai", "hackathon"],
+    },
+    {
+        identifier: "media-blocker",
+        name: "MediaBlocker",
+        description: "Stops the screen from sleeping while any media player is playing, on Linux with KDE Plasma. A proof of concept for learning Rust.",
+        image: "/projects/media-blocker.png",
+        link: "https://github.com/Ethan-Dankiw/MediaBlocker",
+        tags: ["rust", "linux"],
+    },
+    {
+        identifier: "rust-macro",
+        name: "RustMacro",
+        description: "Runs programmed macros on Wayland through a virtual keyboard and mouse. A proof of concept for learning Rust.",
+        link: "https://github.com/Ethan-Dankiw/RustMacro",
+        tags: ["rust", "linux", "wayland"],
+    },
+    {
+        identifier: "paxos",
+        name: "Paxos Consensus",
+        description: "An implementation of the Paxos consensus algorithm for a Distributed Systems course.",
+        link: "https://github.com/Ethan-Dankiw/2025DS-Assignment03",
+        tags: ["java", "distributed systems"],
+    },
+    {
+        identifier: "a-star",
+        name: "A* Pathfinding",
+        description: "The A* pathfinding algorithm implemented in TypeScript and run in the browser.",
+        link: "https://github.com/Ethan-Dankiw/AStar",
+        tags: ["typescript", "algorithms"],
+    },
+];
 
 function RouteComponent() {
-    //
-    const elements = Array.apply(null, Array(5)).map((_, idx) => idx);
-
-    //
-    const placeholders = [1, 2, 3].map(number => `/placeholders/placeholder-${number}.svg`);
-
-    // Cover each image case: a carousel, a single image and no image
-    const projects = elements.map((_, idx) => newProject([placeholders, placeholders[0]][idx]));
-
     return (
-        <ProjectGrid projects={projects} />
+        <ProjectGrid projects={PROJECTS} />
     )
 }

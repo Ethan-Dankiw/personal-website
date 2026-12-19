@@ -26,20 +26,22 @@ type Props = {
 export default function ProjectCard(props: Readonly<Props>): ReactNode {
     return (
         <Card className={"shadow-md"}>
-            <CardHeader className={"items-center"}>
+            <CardHeader className={"min-h-8 items-center"}>
                 <CardTitle>{props.project.name}</CardTitle>
-                <CardAction className={"row-span-1 self-center"}>
-                    {/* Project Link */}
-                    <a
-                        href={props.project.link}
-                        target={"_blank"}
-                        rel={"noopener noreferrer"}
-                        aria-label={`View ${props.project.name}`}
-                        className={buttonVariants({variant: "outline", size: "icon"})}
-                    >
-                        <SquareArrowUpRightExit/>
-                    </a>
-                </CardAction>
+                {props.project.link && (
+                    <CardAction className={"row-span-1 self-center"}>
+                        {/* Project Link */}
+                        <a
+                            href={props.project.link}
+                            target={"_blank"}
+                            rel={"noopener noreferrer"}
+                            aria-label={`View ${props.project.name}`}
+                            className={buttonVariants({variant: "outline", size: "icon"})}
+                        >
+                            <SquareArrowUpRightExit/>
+                        </a>
+                    </CardAction>
+                )}
             </CardHeader>
 
             {/* Project Image */}
