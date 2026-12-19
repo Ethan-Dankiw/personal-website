@@ -3,6 +3,8 @@ import {buttonVariants} from "@/presentation/shadcn/components/ui/button";
 import {cn} from "@/presentation/shadcn/lib/utils";
 import GithubIcon from "@/presentation/ui/icons/github-icon";
 import LinkedinIcon from "@/presentation/ui/icons/linkedin-logo";
+import {FileText, Mail, PanelsTopLeft} from "lucide-react";
+import {Link} from "@tanstack/react-router";
 
 /**
  * Draw the introduction shown at the top of the home page
@@ -22,34 +24,32 @@ export default function HomeHeroSection(): ReactNode {
                     I like building tools for problems I run into, especially on Linux.
                 </p>
                 <p className={"text-muted-foreground max-w-2xl"}>
-                    I like code that is well thought through: designed properly, easy to maintain, and with good test coverage. I also like
-                    adding quality of life features, and safeguards so that unwanted runtime errors don't happen in the first place.
+                    I like code that is well thought through: designed properly, easy to maintain, and with good test
+                    coverage. I also like
+                    adding quality of life features, and safeguards so that unwanted runtime errors don't happen in the
+                    first place.
                 </p>
             </div>
 
-            {/* Social Links */}
+            {/* Calls to Action */}
             <div className={"flex flex-row flex-wrap justify-center gap-3"}>
-                {/* GitHub Profile */}
-                <a
-                    href={"https://github.com/ethan-dankiw"}
-                    target={"_blank"}
-                    rel={"noopener noreferrer"}
-                    className={cn(buttonVariants({variant: "default", size: "lg"}), "gap-2")}
-                >
-                    <GithubIcon />
-                    <span>ethan-dankiw</span>
-                </a>
+                {/* View Projects */}
+                <Link to={"/projects"} className={cn(buttonVariants({variant: "default", size: "lg"}), "gap-2")}>
+                    <PanelsTopLeft/>
+                    <span>Projects</span>
+                </Link>
 
-                {/* LinkedIn Profile */}
-                <a
-                    href={"https://linkedin.com/in/ethan-dankiw"}
-                    target={"_blank"}
-                    rel={"noopener noreferrer"}
-                    className={cn(buttonVariants({variant: "secondary", size: "lg"}), "gap-2")}
-                >
-                    <LinkedinIcon />
-                    <span>ethan-dankiw</span>
-                </a>
+                {/* View Resume */}
+                <Link to={"/"} className={cn(buttonVariants({variant: "secondary", size: "lg"}), "gap-2")}>
+                    <FileText/>
+                    <span>Resumé</span>
+                </Link>
+
+                {/* Goto Contacts Page */}
+                <Link to={"/"} className={cn(buttonVariants({variant: "tertiary", size: "lg"}), "gap-2")}>
+                    <Mail/>
+                    <span>Contact</span>
+                </Link>
             </div>
         </section>
     )
