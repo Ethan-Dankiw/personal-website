@@ -1,11 +1,13 @@
-import {ReactNode, useState} from "react";
+import {ReactNode, useEffect, useState} from "react";
 import Autoplay from "embla-carousel-autoplay";
 import {
     Carousel,
+    type CarouselApi,
     CarouselContent,
     CarouselItem
 } from "@/presentation/shadcn/components/ui/carousel";
 import {Project} from "@/domain/projects/project";
+import {cn} from "@/presentation/shadcn/lib/utils";
 import {
     Dialog,
     DialogContent, DialogHeader,
@@ -40,11 +42,29 @@ function ImageCarousel(props: Readonly<{ sources: readonly string[], name: strin
     const [autoplay] = useState(() => Autoplay({
         delay: 3000,
         stopOnInteraction: false,
-        stopOnMouseEnter: true
+        stopOnMouseEnter: true,
+        // Watch the whole carousel, so hovering the circles also pauses it
+        rootNode: viewport => viewport.parentElement
     }))
 
+    const [api, setApi] = useState<CarouselApi>()
+    const [selected, setSelected] = useState(0)
+
+    // Keep the pill in step with the visible slide
+    useEffect(() => {
+        if (!api) return
+
+        const onSelect = () => setSelected(api.selectedScrollSnap())
+        onSelect()
+        api.on("select", onSelect).on("reInit", onSelect)
+
+        return () => {
+            api.off("select", onSelect).off("reInit", onSelect)
+        }
+    }, [api])
+
     return (
-        <Carousel opts={{loop: true}} plugins={[autoplay]} className={"group"}>
+        <Carousel opts={{loop: true}} plugins={[autoplay]} setApi={setApi} className={"group"}>
             <CarouselContent>
                 {props.sources.map((source, index) => (
                     <CarouselItem key={source}>
@@ -54,6 +74,29 @@ function ImageCarousel(props: Readonly<{ sources: readonly string[], name: strin
                     </CarouselItem>
                 ))}
             </CarouselContent>
+
+            {/* Sits in the gap below the image, so the card keeps its height */}
+            <div
+                className={"absolute inset-x-0 top-full flex justify-center opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100 pointer-coarse:opacity-100"}
+            >
+                {props.sources.map((source, index) => (
+                    <button
+                        key={source}
+                        type={"button"}
+                        aria-label={`Show ${props.name} image ${index + 1}`}
+                        aria-current={index === selected}
+                        onClick={() => api?.scrollTo(index)}
+                        className={"group/circle cursor-pointer px-0.5 py-1 outline-none"}
+                    >
+                        <span
+                            className={cn(
+                                "block h-1.5 rounded-full transition-all duration-300 group-focus-visible/circle:ring-3 group-focus-visible/circle:ring-ring/50",
+                                index === selected ? "w-4 bg-primary" : "w-1.5 bg-foreground/25 group-hover/circle:bg-foreground/50"
+                            )}
+                        />
+                    </button>
+                ))}
+            </div>
         </Carousel>
     )
 }

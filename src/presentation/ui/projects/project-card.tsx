@@ -46,7 +46,7 @@ export default function ProjectCard(props: Readonly<Props>): ReactNode {
 
             {/* Project Image */}
             <CardContent>
-                <div className={"aspect-video w-full overflow-hidden rounded-lg"}>
+                <div className={"aspect-video w-full"}>
                     <ProjectImage image={props.project.image} name={props.project.name}/>
                 </div>
             </CardContent>
