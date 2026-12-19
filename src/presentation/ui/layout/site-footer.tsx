@@ -17,7 +17,7 @@ export const FOOTER_LINK = cn(buttonVariants({variant: "link"}), "text-footer-fo
  */
 export default function SiteFooter(): ReactNode {
     return (
-        <footer className={"border-t border-primary-border"}>
+        <footer className={"border-t-2 border-primary-border"}>
             <div className={"flex w-full flex-col"}>
                 {/* Social Links */}
                 <section className={"flex justify-center bg-footer-1 p-4 w-full"}>
