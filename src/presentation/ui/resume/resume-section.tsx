@@ -25,7 +25,7 @@ export default function ResumeSection(): ReactNode {
                     <span aria-hidden={true} className={"block h-1 w-16 rounded-full bg-tertiary-highlight"}/>
 
                     <p className={"text-muted-foreground"}>
-                        My experience, education and skills. Read it here or download it.
+                        My education, experience and skills. Read it here or download it.
                     </p>
                 </div>
 
