@@ -1,6 +1,6 @@
 import {createFileRoute} from '@tanstack/react-router'
 import {Project} from "@/domain/projects/project";
-import ProjectGrid from "@/presentation/ui/projects/project-grid";
+import ProjectSections from "@/presentation/ui/projects/project-sections";
 
 export const Route = createFileRoute('/projects')({
     component: RouteComponent,
@@ -85,6 +85,6 @@ const PROJECTS: readonly Project[] = [
 
 function RouteComponent() {
     return (
-        <ProjectGrid projects={PROJECTS} />
+        <ProjectSections projects={PROJECTS} />
     )
 }
