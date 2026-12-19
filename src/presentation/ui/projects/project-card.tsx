@@ -18,6 +18,7 @@ import {Badge} from "@/presentation/shadcn/components/ui/badge";
 import {buttonVariants} from "@/presentation/shadcn/components/ui/button";
 import {SquareArrowUpRightExit} from "lucide-react";
 import ProjectImage from "@/presentation/ui/projects/project-image";
+import {cn} from "cn";
 
 type Props = {
     project: Project
@@ -36,7 +37,7 @@ export default function ProjectCard(props: Readonly<Props>): ReactNode {
                             target={"_blank"}
                             rel={"noopener noreferrer"}
                             aria-label={`View ${props.project.name}`}
-                            className={buttonVariants({variant: "outline", size: "icon"})}
+                            className={cn(buttonVariants({variant: "outline", size: "icon"}))}
                         >
                             <SquareArrowUpRightExit/>
                         </a>
