@@ -17,7 +17,7 @@ export const HEADER_LINK = cn(buttonVariants({variant: "link"}), "text-primary-l
 export default function SiteHeader(): ReactNode {
     return (
         <header className={"border-b bg-background"}>
-            <div className={"mx-auto max-w-3xl w-full flex flex-row flex-wrap items-center justify-between gap-2 p-4"}>
+            <div className={"mx-auto max-w-6xl w-full flex flex-row flex-wrap items-center justify-between gap-2 p-4"}>
                 {/* Page Name and Links to Home Page */}
                 <section>
                     <Link to={"/"} className={cn(HEADER_LINK, "text-xl font-bold text-foreground")}>
