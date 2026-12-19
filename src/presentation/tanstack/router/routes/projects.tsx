@@ -46,7 +46,7 @@ const PROJECTS: readonly Project[] = [
         status: "completed",
         description: "An AI mock interview simulator, built with a team at UniHack 2026. It follows your live code while conducting a voice interview, then scores your performance.",
         link: "https://github.com/Ethan-Dankiw/MochA",
-        image: "/projects/mocha-1.png",
+        image: ["/projects/mocha-1.png", "/projects/mocha-2.png"],
         tags: ["typescript", "next auth", "next.js", "ai", "hackathon"],
     },
     {
