@@ -64,16 +64,16 @@ function ZoomableImage(props: Readonly<{ source: string, label: string }>): Reac
         <Dialog>
             <DialogTrigger
                 aria-label={`Enlarge ${props.label}`}
-                className={"block size-full cursor-zoom-in overflow-hidden rounded-lg border border-muted bg-muted/50 outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset"}
+                className={"relative block size-full cursor-zoom-in overflow-hidden rounded-lg bg-muted/50 outline-none after:pointer-events-none after:absolute after:inset-0 after:rounded-lg after:border after:border-muted focus-visible:after:border-ring focus-visible:after:ring-3 focus-visible:after:ring-ring/50 focus-visible:after:ring-inset"}
             >
                 <img src={props.source} alt={""} className={"size-full object-contain"}/>
             </DialogTrigger>
             {/* As wide as the image, up to the limits of the screen. The top padding clears the close button */}
-            <DialogContent className={"w-max sm:max-w-[min(64rem,calc(100%-2rem))]"}>
+            <DialogContent className={"w-max grid-cols-[minmax(0,1fr)] sm:max-w-[min(64rem,calc(100%-2rem))]"}>
                 <DialogHeader>
                     <DialogTitle className={""}>{props.label}</DialogTitle>
                 </DialogHeader>
-                <div className={"border border-muted bg-card shadow-md"}>
+                <div className={"bg-card shadow-md"}>
                     <img src={props.source} alt={props.label} className={"mx-auto max-h-[80vh] max-w-full object-contain"}/>
                 </div>
             </DialogContent>
