@@ -4,6 +4,7 @@ import {buttonVariants} from "@/presentation/shadcn/components/ui/button";
 import {cn} from "@/presentation/shadcn/lib/utils";
 import GithubIcon from "@/presentation/ui/icons/github-icon";
 import LinkedinIcon from "@/presentation/ui/icons/linkedin-logo";
+import {Mail} from "lucide-react";
 
 /**
  *
@@ -44,6 +45,16 @@ export default function SiteFooter(): ReactNode {
                                 >
                                     <LinkedinIcon/>
                                     <span>ethan-dankiw</span>
+                                </a>
+                            </li>
+                            <li>
+                                {/* Email */}
+                                <a
+                                    href={"mailto:ethan.dankiw@protonmail.com"}
+                                    className={FOOTER_LINK}
+                                >
+                                    <Mail/>
+                                    <span>ethan.dankiw@protonmail.com</span>
                                 </a>
                             </li>
                         </ul>
