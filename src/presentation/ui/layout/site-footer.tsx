@@ -6,6 +6,21 @@ import GithubIcon from "@/presentation/ui/icons/github-icon";
 import LinkedinIcon from "@/presentation/ui/icons/linkedin-logo";
 import {Mail} from "lucide-react";
 import {ANIMATED_UNDERLINE} from "@/presentation/ui/layout/link-styles";
+import type {Contact, ContactKind} from "@/domain/contact/contact";
+
+/** Represents the order the contacts are shown in the footer */
+const SOCIAL_ORDER: readonly ContactKind[] = ["github", "linkedin", "email"]
+
+/** Represents the icon drawn beside each kind of contact */
+const ICONS: Record<ContactKind, ReactNode> = {
+    github: <GithubIcon/>,
+    linkedin: <LinkedinIcon/>,
+    email: <Mail/>,
+}
+
+type Props = {
+    contacts: readonly Contact[]
+}
 
 /**
  *
@@ -14,9 +29,10 @@ export const FOOTER_LINK = cn(buttonVariants({variant: "link"}), "text-footer-fo
 
 /**
  *
+ * @param props
  * @constructor
  */
-export default function SiteFooter(): ReactNode {
+export default function SiteFooter(props: Readonly<Props>): ReactNode {
     return (
         <footer className={"border-t-2 border-primary-border"}>
             <div className={"flex w-full flex-col"}>
@@ -24,40 +40,19 @@ export default function SiteFooter(): ReactNode {
                 <section className={"flex justify-center bg-footer-1 p-4 w-full"}>
                     <nav>
                         <ul className={"flex flex-row flex-wrap justify-center gap-4"}>
-                            <li>
-                                {/* GitHub Profile */}
-                                <a
-                                    href={"https://github.com/ethan-dankiw"}
-                                    target={"_blank"}
-                                    rel={"noopener noreferrer"}
-                                    className={FOOTER_LINK}
-                                >
-                                    <GithubIcon/>
-                                    <span>ethan-dankiw</span>
-                                </a>
-                            </li>
-                            <li>
-                                {/* LinkedIn Profile */}
-                                <a
-                                    href={"https://linkedin.com/in/ethan-dankiw"}
-                                    target={"_blank"}
-                                    rel={"noopener noreferrer"}
-                                    className={FOOTER_LINK}
-                                >
-                                    <LinkedinIcon/>
-                                    <span>ethan-dankiw</span>
-                                </a>
-                            </li>
-                            <li>
-                                {/* Email */}
-                                <a
-                                    href={"mailto:ethan.dankiw@protonmail.com"}
-                                    className={FOOTER_LINK}
-                                >
-                                    <Mail/>
-                                    <span>ethan.dankiw@protonmail.com</span>
-                                </a>
-                            </li>
+                            {SOCIAL_ORDER.flatMap(kind => props.contacts.filter(contact => contact.kind === kind)).map(contact => (
+                                <li key={contact.kind}>
+                                    <a
+                                        href={contact.link}
+                                        // An email link opens the mail program, so it needs no new tab
+                                        {...(contact.kind !== "email" && {target: "_blank", rel: "noopener noreferrer"})}
+                                        className={FOOTER_LINK}
+                                    >
+                                        {ICONS[contact.kind]}
+                                        <span>{contact.handle}</span>
+                                    </a>
+                                </li>
+                            ))}
                         </ul>
                     </nav>
                 </section>

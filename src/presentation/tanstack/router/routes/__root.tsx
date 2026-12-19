@@ -4,6 +4,7 @@ import type {ReactNode} from 'react'
 import css from "@/presentation/styles/app.css?url"
 import SiteHeader from "@/presentation/ui/layout/site-header";
 import SiteFooter from "@/presentation/ui/layout/site-footer";
+import {CONTACTS} from "@/infrastructure/static/contacts";
 import NotFoundComponent from "@/presentation/ui/layout/not-found-component";
 import ErrorComponent from "@/presentation/ui/layout/error-component";
 import {ThemeProvider} from "@/presentation/ui/theme/theme-provider";
@@ -119,7 +120,7 @@ function RootComponent(): ReactNode {
             </main>
 
             {/* Page Footer */}
-            <SiteFooter/>
+            <SiteFooter contacts={CONTACTS}/>
         </>
     )
 }
