@@ -8,9 +8,7 @@ import LinkedinIcon from "@/presentation/ui/icons/linkedin-logo";
 /**
  *
  */
-export const FOOTER_LINK = (variant: "default" | "destructive" | "ghost" | "link" | "outline" | "secondary" | "tertiary") => {
-    return cn(buttonVariants({variant: variant}), "text-footer-foreground", "text-base")
-};
+export const FOOTER_LINK = cn(buttonVariants({variant: "link"}), "text-footer-foreground", "text-base")
 
 /**
  *
@@ -30,7 +28,7 @@ export default function SiteFooter(): ReactNode {
                                     href={"https://github.com/ethan-dankiw"}
                                     target={"_blank"}
                                     rel={"noopener noreferrer"}
-                                    className={FOOTER_LINK("outline")}
+                                    className={FOOTER_LINK}
                                 >
                                     <GithubIcon/>
                                     <span>ethan-dankiw</span>
@@ -42,7 +40,7 @@ export default function SiteFooter(): ReactNode {
                                     href={"https://linkedin.com/in/ethan-dankiw"}
                                     target={"_blank"}
                                     rel={"noopener noreferrer"}
-                                    className={FOOTER_LINK("outline")}
+                                    className={FOOTER_LINK}
                                 >
                                     <LinkedinIcon/>
                                     <span>ethan-dankiw</span>
@@ -60,25 +58,25 @@ export default function SiteFooter(): ReactNode {
                         <ul className={"flex flex-row flex-wrap justify-center gap-4"}>
                             <li>
                                 {/* Legal */}
-                                <Link to={"/"} className={FOOTER_LINK("link")}>
+                                <Link to={"/"} className={FOOTER_LINK}>
                                     Legal
                                 </Link>
                             </li>
                             <li>
                                 {/* Terms & Conditions */}
-                                <Link to={"/"} className={FOOTER_LINK("link")}>
+                                <Link to={"/"} className={FOOTER_LINK}>
                                     Terms & Conditions
                                 </Link>
                             </li>
                             <li>
                                 {/* Privacy Policy */}
-                                <Link to={"/"} className={FOOTER_LINK("link")}>
+                                <Link to={"/"} className={FOOTER_LINK}>
                                     Privacy Policy
                                 </Link>
                             </li>
                             <li>
                                 {/* Cookies */}
-                                <Link to={"/"} className={FOOTER_LINK("link")}>
+                                <Link to={"/"} className={FOOTER_LINK}>
                                     Cookies
                                 </Link>
                             </li>
