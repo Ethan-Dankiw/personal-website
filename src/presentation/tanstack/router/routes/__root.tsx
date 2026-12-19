@@ -6,6 +6,8 @@ import SiteHeader from "@/presentation/ui/layout/site-header";
 import SiteFooter from "@/presentation/ui/layout/site-footer";
 import NotFoundComponent from "@/presentation/ui/layout/not-found-component";
 import ErrorComponent from "@/presentation/ui/layout/error-component";
+import {ThemeProvider} from "@/presentation/ui/theme/theme-provider";
+import {LocalStorageThemePreferenceStore} from "@/infrastructure/local-storage/local-storage-theme-preference-store";
 
 /**
  *
@@ -18,7 +20,7 @@ export const Route = createRootRoute({
     component: RootComponent,
 
     //
-    notFoundComponent: () => <NotFoundComponent />,
+    notFoundComponent: () => <NotFoundComponent/>,
 
     //
     errorComponent: (props) => <ErrorComponent {...props} />,
@@ -66,15 +68,20 @@ type RootShellProps = {
  * @constructor
  */
 function RootShell(props: Readonly<RootShellProps>): ReactNode {
+    //
+    const store = new LocalStorageThemePreferenceStore(() => window.localStorage);
+
     // Reason: Title is already inside the route properties
     // noinspection HtmlRequiredTitleElement
     return (
-        <html lang={"en"} className={"dark"}>
+        <html lang={"en"} suppressHydrationWarning={true}>
         <head>
             <HeadContent/>
         </head>
         <body className={"flex min-h-screen flex-col"}>
-        {props.children}
+        <ThemeProvider store={store}>
+            {props.children}
+        </ThemeProvider>
         <Scripts/>
         </body>
         </html>
@@ -89,7 +96,7 @@ function RootComponent(): ReactNode {
     return (
         <>
             {/* Page Header */}
-            <SiteHeader />
+            <SiteHeader/>
 
             {/* Page Contents */}
             <main className={"mx-auto w-full max-w-3xl flex-1 px-4 py-16"}>
@@ -97,7 +104,7 @@ function RootComponent(): ReactNode {
             </main>
 
             {/* Page Footer */}
-            <SiteFooter />
+            <SiteFooter/>
         </>
     )
 }
