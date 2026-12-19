@@ -40,7 +40,7 @@ export default function HomeHeroSection(): ReactNode {
                 </Link>
 
                 {/* View Resume */}
-                <Link to={"/"} className={cn(buttonVariants({variant: "secondary", size: "lg"}), "gap-2")}>
+                <Link to={"/resume"} className={cn(buttonVariants({variant: "secondary", size: "lg"}), "gap-2")}>
                     <FileText/>
                     <span>Resumé</span>
                 </Link>

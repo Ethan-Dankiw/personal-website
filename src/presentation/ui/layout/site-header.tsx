@@ -27,9 +27,9 @@ export default function SiteHeader(): ReactNode {
                 </section>
 
                 {/* Page Navigation Links */}
-                <section className={"flex items-center gap-2"}>
+                <section className={"flex items-center gap-1 sm:gap-2"}>
                     <nav>
-                        <ul className={"flex gap-2 text-sm"}>
+                        <ul className={"flex flex-wrap gap-0 text-sm sm:gap-2"}>
                             <li>
                                 <Link to={"/"} activeOptions={{exact: true}} className={cn(HEADER_LINK, ACTIVE_UNDERLINE)}>
                                     About
@@ -41,7 +41,12 @@ export default function SiteHeader(): ReactNode {
                                 </Link>
                             </li>
                             <li>
-                                <Link to={"/contact"} activeOptions={{exact: true}} className={cn(HEADER_LINK, "text-secondary-link", ACTIVE_UNDERLINE)}>
+                                <Link to={"/resume"} activeOptions={{exact: true}} className={cn(HEADER_LINK, "text-secondary-link", ACTIVE_UNDERLINE)}>
+                                    Resume
+                                </Link>
+                            </li>
+                            <li>
+                                <Link to={"/contact"} activeOptions={{exact: true}} className={cn(HEADER_LINK, "text-tertiary-link", ACTIVE_UNDERLINE)}>
                                     Contact
                                 </Link>
                             </li>

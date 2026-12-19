@@ -44,6 +44,9 @@ export default defineConfig({
                 // Maximum number of redirects to follow during pre-rendering
                 maxRedirects: 5,
 
+                // Skip the documents that are linked to, which are not pages
+                filter: ({path}) => !path.endsWith(".pdf"),
+
                 // Fail if an error occurs during pre-rendering
                 failOnError: true,
 
