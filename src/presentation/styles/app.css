@@ -155,13 +155,13 @@
     --sidebar-accent-foreground: oklch(0.985 0 0);
     --sidebar-border: oklch(1 0 0 / 10%);
     --sidebar-ring: oklch(0.556 0 0);
-    --primary-border: oklch(0.58 0.125 305);
-    --secondary-border: oklch(0.62 0.115 232);
+    --primary-border: oklch(0.63 0.125 305);
+    --secondary-border: oklch(0.65 0.115 232);
     --tertiary: oklch(0.5 0.115 42);
     --tertiary-foreground: oklch(0.92 0.05 45);
     --tertiary-link: oklch(0.77 0.11 45);
     --tertiary-highlight: oklch(0.73 0.11 42);
-    --tertiary-border: oklch(0.59 0.12 42);
+    --tertiary-border: oklch(0.65 0.122 42);
     --footer-1: oklch(0.45 0.13 303);
     --footer-2: oklch(0.38 0.11 303);
     --footer-3: oklch(0.31 0.085 303);
