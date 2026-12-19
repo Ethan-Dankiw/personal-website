@@ -91,8 +91,8 @@ function ImageCarousel(props: Readonly<{ screenshots: readonly ProjectScreenshot
                     >
                         <span
                             className={cn(
-                                "block h-1.5 rounded-full transition-all duration-300 group-focus-visible/circle:ring-3 group-focus-visible/circle:ring-ring/50",
-                                index === selected ? "w-4 bg-primary" : "w-1.5 bg-foreground/25 group-hover/circle:bg-foreground/50"
+                                "block h-2 rounded-full transition-all duration-300 group-focus-visible/circle:ring-3 group-focus-visible/circle:ring-ring/50",
+                                index === selected ? "w-6 bg-primary" : "w-2 bg-foreground/20 group-hover/circle:bg-foreground/40"
                             )}
                         />
                     </button>
