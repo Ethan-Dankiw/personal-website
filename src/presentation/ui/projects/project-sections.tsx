@@ -28,7 +28,7 @@ export default function ProjectSections(props: Readonly<Props>): ReactNode {
                 return (
                     <AccordionItem key={status} value={status} className={"not-last:border-b-0"}>
                         <AccordionTrigger
-                            className={"cursor-pointer items-center border-2 border-border bg-card px-4 py-3 text-2xl font-bold shadow-md hover:bg-card/30 hover:no-underline **:data-[slot=accordion-trigger-icon]:size-6 **:data-[slot=accordion-trigger-icon]:text-foreground"}
+                            className={"cursor-pointer items-center border-2 border-muted bg-card px-4 py-3 text-2xl font-bold shadow-md hover:bg-card/30 hover:no-underline **:data-[slot=accordion-trigger-icon]:size-6 **:data-[slot=accordion-trigger-icon]:text-foreground"}
                         >
                             {ProjectStatus.format(status)}
                         </AccordionTrigger>
