@@ -7,37 +7,38 @@ import {
     CarouselItem
 } from "@/presentation/shadcn/components/ui/carousel";
 import {Project} from "@/domain/projects/project";
+import type {ProjectScreenshot} from "@/domain/projects/project-screenshot";
 import {cn} from "@/presentation/shadcn/lib/utils";
 import {
     Dialog,
-    DialogContent, DialogHeader,
+    DialogContent,
+    DialogDescription, DialogFooter,
+    DialogHeader,
     DialogTitle,
     DialogTrigger
 } from "@/presentation/shadcn/components/ui/dialog";
 
 type Props = {
     image: Project["image"]
-    /** The project name, used to describe its images */
-    name: string
 }
 
 export default function ProjectImage(props: Readonly<Props>): ReactNode {
     // No image, or an empty list of images
-    if (!props.image?.length) {
+    if (!props.image || ("length" in props.image && props.image.length === 0)) {
         // return <Skeleton className={"size-full rounded-lg border"}/>
         return <div className={"size-full bg-muted/50 border border-muted rounded-lg"}></div>
     }
 
     // Single image
-    if (typeof props.image === "string") {
-        return <ZoomableImage source={props.image} label={`${props.name} image`}/>
+    if ("source" in props.image) {
+        return <ZoomableImage screenshot={props.image}/>
     }
 
     // Multiple images
-    return <ImageCarousel sources={props.image} name={props.name}/>
+    return <ImageCarousel screenshots={props.image}/>
 }
 
-function ImageCarousel(props: Readonly<{ sources: readonly string[], name: string }>): ReactNode {
+function ImageCarousel(props: Readonly<{ screenshots: readonly ProjectScreenshot[] }>): ReactNode {
     // Each carousel needs its own plugin instance, kept across renders
     const [autoplay] = useState(() => Autoplay({
         delay: 3000,
@@ -66,10 +67,10 @@ function ImageCarousel(props: Readonly<{ sources: readonly string[], name: strin
     return (
         <Carousel opts={{loop: true}} plugins={[autoplay]} setApi={setApi} className={"group"}>
             <CarouselContent>
-                {props.sources.map((source, index) => (
-                    <CarouselItem key={source}>
+                {props.screenshots.map(screenshot => (
+                    <CarouselItem key={screenshot.source}>
                         <div className={"aspect-video w-full"}>
-                            <ZoomableImage source={source} label={`${props.name} image ${index + 1}`}/>
+                            <ZoomableImage screenshot={screenshot}/>
                         </div>
                     </CarouselItem>
                 ))}
@@ -79,11 +80,11 @@ function ImageCarousel(props: Readonly<{ sources: readonly string[], name: strin
             <div
                 className={"absolute inset-x-0 top-full flex justify-center opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100 pointer-coarse:opacity-100"}
             >
-                {props.sources.map((source, index) => (
+                {props.screenshots.map((screenshot, index) => (
                     <button
-                        key={source}
+                        key={screenshot.source}
                         type={"button"}
-                        aria-label={`Show ${props.name} image ${index + 1}`}
+                        aria-label={`Show ${screenshot.title}`}
                         aria-current={index === selected}
                         onClick={() => api?.scrollTo(index)}
                         className={"group/circle cursor-pointer px-0.5 py-1 outline-none"}
@@ -102,23 +103,28 @@ function ImageCarousel(props: Readonly<{ sources: readonly string[], name: strin
 }
 
 /** Draw the whole image within its frame, and show it larger when clicked */
-function ZoomableImage(props: Readonly<{ source: string, label: string }>): ReactNode {
+function ZoomableImage(props: Readonly<{ screenshot: ProjectScreenshot }>): ReactNode {
     return (
         <Dialog>
             <DialogTrigger
-                aria-label={`Enlarge ${props.label}`}
+                aria-label={`Enlarge ${props.screenshot.title}`}
                 className={"relative block size-full cursor-zoom-in overflow-hidden rounded-lg bg-muted/50 outline-none after:pointer-events-none after:absolute after:inset-0 after:rounded-lg after:border after:border-muted focus-visible:after:border-ring focus-visible:after:ring-3 focus-visible:after:ring-ring/50 focus-visible:after:ring-inset"}
             >
-                <img src={props.source} alt={""} className={"size-full object-contain"}/>
+                <img src={props.screenshot.source} alt={""} className={"size-full object-contain"}/>
             </DialogTrigger>
             {/* As wide as the image, up to the limits of the screen. The top padding clears the close button */}
             <DialogContent className={"w-max grid-cols-[minmax(0,1fr)] sm:max-w-[min(64rem,calc(100%-2rem))]"}>
-                <DialogHeader>
-                    <DialogTitle className={""}>{props.label}</DialogTitle>
+                {/* Takes the width the image gives it, so a long description does not widen the popout */}
+                <DialogHeader className={"w-0 min-w-full pr-8"}>
+                    <DialogTitle>{props.screenshot.title}</DialogTitle>
                 </DialogHeader>
                 <div className={"bg-card shadow-md"}>
-                    <img src={props.source} alt={props.label} className={"mx-auto max-h-[80vh] max-w-full object-contain"}/>
+                    <img src={props.screenshot.source} alt={props.screenshot.title} className={"mx-auto max-h-[80vh] max-w-full object-contain"}/>
                 </div>
+                {/* The footer reaches past the padding on both sides, hence the extra 2rem */}
+                <DialogFooter className={"w-0 min-w-[calc(100%+2rem)] flex-col!"}>
+                    <DialogDescription>{props.screenshot.description}</DialogDescription>
+                </DialogFooter>
             </DialogContent>
         </Dialog>
     )

@@ -46,7 +46,18 @@ const PROJECTS: readonly Project[] = [
         status: "completed",
         description: "An AI mock interview simulator, built with a team at UniHack 2026. It follows your live code while conducting a voice interview, then scores your performance.",
         link: "https://github.com/Ethan-Dankiw/MochA",
-        image: ["/projects/mocha-1.png", "/projects/mocha-2.png"],
+        image: [
+            {
+                source: "/projects/mocha-1.png",
+                title: "Home page in light mode",
+                description: "The landing page, which introduces the AI mock technical interviewer and invites you to log in.",
+            },
+            {
+                source: "/projects/mocha-2.png",
+                title: "Home page in dark mode",
+                description: "The same landing page after switching to the dark theme.",
+            },
+        ],
         tags: ["typescript", "next auth", "next.js", "ai", "hackathon"],
     },
     {
@@ -54,7 +65,18 @@ const PROJECTS: readonly Project[] = [
         name: "MediaBlocker",
         status: "completed",
         description: "Stops the screen from sleeping while any media player is playing, on Linux with KDE Plasma. A proof of concept for learning Rust.",
-        image: "/projects/media-blocker-1.png",
+        image: [
+            {
+                source: "/projects/media-blocker-1.png",
+                title: "Sleep blocked while media plays",
+                description: "The KDE Power Management panel, showing the monitor blocking sleep and screen locking because media is playing.",
+            },
+            {
+                source: "/projects/media-blocker-2.png",
+                title: "Tray icon states",
+                description: "The cup is green while actively blocking, yellow while inactive and red when the blocker is disabled.",
+            },
+        ],
         link: "https://github.com/Ethan-Dankiw/MediaBlocker",
         tags: ["rust", "linux"],
     },
