@@ -12,6 +12,8 @@ import {
     LocalStorageThemePreferenceStore,
     THEME_PREFERENCE_KEY,
 } from "@/infrastructure/local-storage/local-storage-theme-preference-store";
+import {TanStackDevtools} from "@tanstack/react-devtools";
+import {TanStackRouterDevtools} from "@tanstack/react-router-devtools";
 
 /** Represents the place the theme preference is kept, created once for the application */
 const store = new LocalStorageThemePreferenceStore(() => window.localStorage);
@@ -87,6 +89,13 @@ function RootShell(props: Readonly<RootShellProps>): ReactNode {
         <body className={"flex min-h-screen flex-col"}>
         <ThemeProvider store={store}>
             {props.children}
+            {import.meta.env.DEV && <TanStackDevtools plugins={[
+                {
+                    id: "tanstack-router-devtools",
+                    name: "TanStack Router",
+                    render: <TanStackRouterDevtools />
+                }
+            ]} />}
         </ThemeProvider>
         <Scripts/>
         </body>
