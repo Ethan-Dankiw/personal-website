@@ -35,7 +35,7 @@ export default function SiteHeader(): ReactNode {
                                 </Link>
                             </li>
                             <li>
-                                <Link to={"/"} className={HEADER_LINK}>
+                                <Link to={"/projects"} className={HEADER_LINK}>
                                     Projects
                                 </Link>
                             </li>
