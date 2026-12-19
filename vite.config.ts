@@ -2,6 +2,7 @@ import {defineConfig} from 'vite'
 import {tanstackStart} from '@tanstack/react-start/plugin/vite'
 import viteReact from '@vitejs/plugin-react'
 import tailwindcss from "@tailwindcss/vite";
+import {devtools} from "@tanstack/devtools-vite";
 
 export default defineConfig({
     server: {
@@ -11,6 +12,7 @@ export default defineConfig({
         tsconfigPaths: true,
     },
     plugins: [
+        devtools(),
         tanstackStart({
             router: {
                 entry: "presentation/tanstack/router/router.tsx",
@@ -54,4 +56,26 @@ export default defineConfig({
         viteReact(),
         tailwindcss()
     ],
+    environments: {
+        client: {
+            build: {
+                rolldownOptions: {
+                    output: {
+                        codeSplitting: {
+                            groups: [
+                                {
+                                    name: "react",
+                                    test: /node_modules[\\/](react|react-dom|scheduler)/
+                                },
+                                {
+                                    name: "ui",
+                                    test: /node_modules[\\/](@base-ui|@floating-ui|lucide-react|class-variance-authority|cn)[\\/]/
+                                },
+                            ]
+                        }
+                    }
+                }
+            }
+        }
+    }
 })
