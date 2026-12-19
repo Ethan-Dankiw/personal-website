@@ -12,6 +12,7 @@ function RouteComponent() {
         name: "Rust Minecraft",
         description: "Minecraft developed in Rust",
         link: "https://github.com/Ethan-Dankiw/RustMinecraft",
+        tags: ["rust", "vulkan"]
     }
 
     return (

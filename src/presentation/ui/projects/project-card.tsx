@@ -8,10 +8,10 @@ import {
     CardTitle
 } from "@/presentation/shadcn/components/ui/card";
 import {Project} from "@/domain/projects/project";
-import LinkedinIcon from "@/presentation/ui/icons/linkedin-logo";
-import {cn} from "@/presentation/shadcn/lib/utils";
+import {Badge} from "@/presentation/shadcn/components/ui/badge";
 import {buttonVariants} from "@/presentation/shadcn/components/ui/button";
 import {SquareArrowUpRightExit} from "lucide-react";
+import {Skeleton} from "@/presentation/shadcn/components/ui/skeleton";
 
 type Props = {
     project: Project
@@ -25,17 +25,29 @@ export default function ProjectCard(props: Readonly<Props>): ReactNode {
                 <CardDescription>{props.project.description}</CardDescription>
             </CardHeader>
             <CardContent>
-                <div className={"min-w-full min-h-32 ="}></div>
+                <div className={"aspect-video w-full"}>
+                    {props.project.image ? (
+                        <img src={props.project.image} alt={""}/>
+                    ) : (
+                        <Skeleton className={"w-full h-full"}/>
+                    )}
+                </div>
             </CardContent>
-            <CardFooter>
+            <CardFooter className={"justify-between"}>
+                <div className={"flex flex-row flex-wrap gap-2"}>
+                    {props.project.tags.map(tag => (
+                        <Badge key={tag} variant={"secondary"} className={"lowercase"}>{tag}</Badge>
+                    ))}
+                </div>
+
                 {/* Project Link */}
                 <a
                     href={props.project.link}
                     target={"_blank"}
                     rel={"noopener noreferrer"}
-                    className={cn(buttonVariants({variant: "link"}))}
+                    className={buttonVariants({variant: "default"})}
                 >
-                    <SquareArrowUpRightExit />
+                    <SquareArrowUpRightExit/>
                     <span>View Project</span>
                 </a>
             </CardFooter>
