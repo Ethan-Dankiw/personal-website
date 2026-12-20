@@ -1,6 +1,6 @@
 import {ReactNode} from "react";
 import {Link} from "@tanstack/react-router";
-import {Mail} from "lucide-react";
+import {FileText, Mail} from "lucide-react";
 import type {Contact} from "@/domain/contact/contact";
 import {buttonVariants} from "@/presentation/shadcn/components/ui/button";
 import {cn} from "@/presentation/shadcn/lib/utils";
@@ -44,6 +44,10 @@ export default function ProjectIntroduction(props: Readonly<Props>): ReactNode {
                         <span className={"sr-only"}> (opens in a new tab)</span>
                     </a>
                 )}
+                <Link to={"/resume"} className={cn(buttonVariants({variant: "ghost"}), "w-full justify-start gap-2")}>
+                    <FileText/>
+                    <span>Read my resumé</span>
+                </Link>
                 <Link to={"/contact"} className={cn(buttonVariants({variant: "ghost"}), "w-full justify-start gap-2")}>
                     <Mail/>
                     <span>Get in touch</span>
