@@ -55,13 +55,18 @@ export default function ProjectCard(props: Readonly<Props>): ReactNode {
             </CardContent>
 
             {/* Expandable Details */}
-            <CardFooter className={"border-t-2 border-muted py-0"}>
+            {/* Unpadded, so the trigger and its focus outline span the whole footer */}
+            <CardFooter className={"border-t-2 border-muted p-0"}>
                 <Accordion>
                     <AccordionItem value={"details"}>
-                        <AccordionTrigger heading={<h4/>} className={"cursor-pointer"}>
+                        <AccordionTrigger
+                            heading={<h4/>}
+                            // Closed, it is the bottom of the card, so it follows the rounded corners
+                            className={"cursor-pointer rounded-none px-(--card-spacing) aria-[expanded=false]:rounded-b-xl"}
+                        >
                             Details<span className={"sr-only"}> about {props.project.name}</span>
                         </AccordionTrigger>
-                        <AccordionContent className={"flex flex-col pb-4"} keepMounted={true}>
+                        <AccordionContent className={"flex flex-col px-(--card-spacing) pb-4"} keepMounted={true}>
                             <p className={"text-muted-foreground"}>{props.project.description}</p>
                             <div className={"flex flex-row flex-wrap gap-2"}>
                                 {props.project.tags.map(tag => (
