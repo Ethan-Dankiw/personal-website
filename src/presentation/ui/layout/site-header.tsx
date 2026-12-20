@@ -19,7 +19,7 @@ export default function SiteHeader(): ReactNode {
     return (
         <header className={"border-b-2 bg-background"}>
             <div className={"mx-auto max-w-6xl w-full flex flex-row flex-wrap items-center justify-between gap-2 p-4"}>
-                {/* Page Name and Links to Home Page */}
+                {/* Page Name, which links to the home page */}
                 <section>
                     <Link to={"/"} className={cn(HEADER_LINK, "text-xl font-bold text-foreground")}>
                         Ethan Dankiw
@@ -30,11 +30,6 @@ export default function SiteHeader(): ReactNode {
                 <section className={"flex items-center gap-1 sm:gap-2"}>
                     <nav>
                         <ul className={"flex flex-wrap gap-0 text-sm sm:gap-2"}>
-                            <li>
-                                <Link to={"/"} activeOptions={{exact: true}} className={cn(HEADER_LINK, ACTIVE_UNDERLINE)}>
-                                    About
-                                </Link>
-                            </li>
                             <li>
                                 <Link to={"/projects"} activeOptions={{exact: true}} className={cn(HEADER_LINK, ACTIVE_UNDERLINE)}>
                                     Projects
