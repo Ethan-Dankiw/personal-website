@@ -19,7 +19,7 @@ export default function ResumeSection(): ReactNode {
             {/* Stays in view while the page scrolls past the document */}
             <aside className={"space-y-6 lg:sticky lg:top-8"}>
                 <div className={"space-y-4"}>
-                    <h1 className={"text-4xl font-bold"}>Resume</h1>
+                    <h1 className={"text-4xl font-bold"}>Resumé</h1>
 
                     {/* Accent Rule */}
                     <span aria-hidden={true} className={"block h-1 w-16 rounded-full bg-tertiary-highlight"}/>
@@ -63,7 +63,7 @@ export default function ResumeSection(): ReactNode {
                         href={RESUME_PATH}
                         target={"_blank"}
                         rel={"noopener noreferrer"}
-                        aria-label={"Open the resume in a new tab"}
+                        aria-label={"Open the resumé in a new tab"}
                         className={buttonVariants({variant: "ghost", size: "icon"})}
                     >
                         <ExternalLink/>
@@ -74,7 +74,7 @@ export default function ResumeSection(): ReactNode {
                 <object
                     data={RESUME_PATH}
                     type={"application/pdf"}
-                    aria-label={"Ethan Dankiw's resume"}
+                    aria-label={"Ethan Dankiw's Resumé"}
                     className={"block aspect-[1/1.414] w-full"}
                 >
                     {/* Shown where the browser cannot display a PDF, as on many phones */}
