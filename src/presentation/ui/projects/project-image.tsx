@@ -148,13 +148,14 @@ function  ZoomableImage(props: Readonly<{ screenshot: ProjectScreenshot }>): Rea
                 />
             </DialogTrigger>
             {/* As wide as the image, up to the limits of the screen. The top padding clears the close button */}
-            <DialogContent className={"max-h-[calc(100dvh-2rem)] w-max grid-cols-[minmax(0,1fr)] overflow-y-auto sm:max-w-[min(64rem,calc(100%-2rem))]"}>
+            <DialogContent className={"flex max-h-[calc(100dvh-2rem)] w-max flex-col overflow-hidden [@media(max-height:24rem)]:w-full sm:max-w-[min(64rem,calc(100%-2rem))]"}>
                 {/* Takes the width the image gives it, so a long description does not widen the popout */}
                 <DialogHeader className={"w-0 min-w-full pr-8 pointer-coarse:pr-12"}>
                     <DialogTitle>{props.screenshot.title}</DialogTitle>
                 </DialogHeader>
-                <div className={"bg-card shadow-md rounded-lg"}>
-                    <img src={props.screenshot.source} alt={props.screenshot.title} className={"mx-auto max-h-[60dvh] max-w-full object-contain"}/>
+                {/* Gives up height on a short screen, so the popout fits without scrolling */}
+                <div className={"flex min-h-16 flex-col items-center rounded-lg bg-card shadow-md"}>
+                    <img src={props.screenshot.source} alt={props.screenshot.title} className={"max-h-[80dvh] min-h-0 max-w-full object-contain"}/>
                 </div>
                 {/* The footer reaches past the padding on both sides, hence the extra 2rem */}
                 <DialogFooter className={"w-0 min-w-[calc(100%+2rem)] flex-col!"}>
