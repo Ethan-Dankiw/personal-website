@@ -42,20 +42,22 @@ export default function ContactCard(props: Readonly<Props>): ReactNode {
     const appearance = APPEARANCES[props.contact.kind]
 
     return (
-        <Card className={"w-full shadow-md"}>
-            <CardHeader className={"justify-items-center gap-2"}>
-                <span aria-hidden={true} className={"rounded-full bg-muted p-3 [&_svg]:size-6"}>
+        // A row where there is room, with the actions beside the description
+        <Card className={"w-full shadow-md sm:flex-row sm:items-center"}>
+            <CardHeader className={"flex min-w-0 flex-1 flex-col items-center gap-4 text-center sm:flex-row sm:items-start sm:text-left"}>
+                <span aria-hidden={true} className={"shrink-0 rounded-full bg-muted p-3 [&_svg]:size-6"}>
                     {appearance.icon}
                 </span>
-                <CardTitle>
-                    <h2>{props.contact.name}</h2>
-                </CardTitle>
-                <CardDescription>{props.contact.purpose}</CardDescription>
+                <div className={"max-w-full w-full min-w-0 space-y-1"}>
+                    <CardTitle>
+                        <h2>{props.contact.name}</h2>
+                    </CardTitle>
+                    <CardDescription>{props.contact.purpose}</CardDescription>
+                    <p className={"break-all font-medium"}>{props.contact.handle}</p>
+                </div>
             </CardHeader>
 
-            {/* Pushed to the bottom, so the actions line up across the cards */}
-            <CardContent className={"mt-auto flex flex-col items-center gap-3"}>
-                <p className={"break-all font-medium"}>{props.contact.handle}</p>
+            <CardContent className={"flex flex-col items-center gap-2 sm:w-60 sm:shrink-0"}>
                 <a
                     href={props.contact.link}
                     {...appearance.anchor}
