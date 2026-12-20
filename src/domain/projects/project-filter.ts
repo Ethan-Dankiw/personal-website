@@ -11,28 +11,15 @@ export const ProjectFilter = {
         return available.filter(tag => names.includes(tag.name))
     },
 
-    /**
-     * Find whether the project passes the filter
-     *
-     * Tags of one category widen the choice, so any of them will do. Each further category
-     * narrows it, so the project needs a match in every category chosen
-     */
+    /** Find whether the project passes the filter, which needs it to have every chosen tag */
     matches(filter: ProjectFilter, project: Project): boolean {
         const names = new Set(project.tags.map(tag => tag.name))
 
-        return filter.every(chosen => filter.some(tag => tag.category === chosen.category && names.has(tag.name)))
+        return filter.every(chosen => names.has(chosen.name))
     },
 
-    /**
-     * Find whether choosing the tag as well would show any project that has it
-     *
-     * The tags already chosen from its own category are set aside, as they only widen the choice
-     */
+    /** Find whether choosing the tag as well would still show a project */
     offers(filter: ProjectFilter, tag: ProjectTag, projects: readonly Project[]): boolean {
-        const others = filter.filter(chosen => chosen.category !== tag.category)
-
-        return projects.some(project =>
-            ProjectFilter.matches(others, project) && project.tags.some(used => used.name === tag.name)
-        )
+        return projects.some(project => ProjectFilter.matches([...filter, tag], project))
     },
 } as const

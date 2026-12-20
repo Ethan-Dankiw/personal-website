@@ -1,4 +1,4 @@
-import {ReactNode, useId, useState} from "react";
+import {ReactNode} from "react";
 import {Check, ListFilter} from "lucide-react";
 import type {ProjectFilter} from "@/domain/projects/project-filter";
 import type {ProjectTag} from "@/domain/projects/project-tag";
@@ -22,8 +22,6 @@ type Props = {
 /** Draw the card used to choose tags */
 export default function ProjectFilterBar(props: Readonly<Props>): ReactNode {
     const names = props.selected.map(tag => tag.name)
-    const [open, setOpen] = useState(false)
-    const panel = useId()
 
     // Choose the tag, or drop it when already chosen
     const toggle = (name: string) => props.onChange(
@@ -32,30 +30,19 @@ export default function ProjectFilterBar(props: Readonly<Props>): ReactNode {
 
     return (
         <section aria-label={"Filter projects"} className={"min-w-0 overflow-hidden rounded-xl border-2 border-muted bg-card shadow-md"}>
-            <div className={"flex min-h-12 items-center justify-between gap-2 border-b-2 border-muted bg-muted/50 px-4 py-2"}>
-                <h2 className={"flex items-center gap-2 text-sm font-medium whitespace-nowrap"}>
+            <div className={"flex items-center gap-2 border-b-2 border-muted bg-muted/50 pr-2"}>
+                <h2 className={"flex min-h-12 flex-1 items-center gap-2 px-4 text-sm font-medium whitespace-nowrap"}>
                     <ListFilter aria-hidden={true} className={"size-4"}/>
-                    <span>Filter<span className={"sr-only md:not-sr-only"}> by tag</span></span>
+                    <span>Filter by tag{names.length > 0 && ` (${names.length})`}</span>
                 </h2>
 
                 {/* Keeps its space while hidden, so the card does not change height */}
-                    <Button variant={"ghost"} className={cn(names.length === 0 && "invisible")} onClick={() => props.onChange([])}>
-                        Clear<span className={"sr-only md:not-sr-only"}> filters</span>
-                    </Button>
-
-                {/* A narrow screen folds the tags away, so the projects stay near the top */}
-                <Button
-                    variant={"outline"}
-                    className={"ml-auto md:hidden"}
-                    aria-expanded={open}
-                    aria-controls={panel}
-                    onClick={() => setOpen(!open)}
-                >
-                    {open ? "Hide" : "Show"}<span className={"sr-only"}> tags</span>
+                <Button variant={"ghost"} className={cn(names.length === 0 && "invisible")} onClick={() => props.onChange([])}>
+                    Clear<span className={"sr-only md:not-sr-only"}> filters</span>
                 </Button>
             </div>
 
-            <div id={panel} className={cn("gap-3 p-4 md:grid", open ? "grid" : "hidden")}>
+            <div className={"grid gap-3 p-4"}>
                     {ProjectTagCategory.ALL.map(category => {
                     // Leave out a category that nothing uses
                     if (!props.available.some(tag => tag.category === category)) return null
