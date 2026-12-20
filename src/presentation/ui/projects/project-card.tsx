@@ -54,36 +54,39 @@ export default function ProjectCard(props: Readonly<Props>): ReactNode {
             </CardHeader>
 
             {/* Project Image */}
-            <CardContent>
+            <CardContent className={"flex flex-col gap-3"}>
                 <div className={"aspect-video w-full rounded-lg"}>
                     <ProjectImage image={props.project.image} name={props.project.name}/>
                 </div>
+
+                {/* Project Page */}
+                <Link
+                    to={"/projects/$identifier"}
+                    params={{identifier: props.project.identifier}}
+                    // The status accordion around the cards underlines links, which a button should not be
+                    className={cn(buttonVariants({variant: "outline"}), "w-full no-underline!")}
+                >
+                    View project details<span className={"sr-only"}>: {props.project.name}</span>
+                </Link>
             </CardContent>
 
-            {/* Expandable Details */}
+            {/* Expandable Summary */}
             {/* Unpadded, so the trigger and its focus outline span the whole footer */}
             <CardFooter className={"border-t-2 border-muted p-0"}>
                 <Accordion>
-                    <AccordionItem value={"details"}>
+                    <AccordionItem value={"summary"}>
                         <AccordionTrigger
                             heading={<h4/>}
                             // Closed, it is the bottom of the card, so it follows the rounded corners
                             className={"cursor-pointer pointer-coarse:min-h-11 rounded-none px-(--card-spacing) aria-[expanded=false]:rounded-b-xl"}
                         >
-                            Details<span className={"sr-only"}> about {props.project.name}</span>
+                            Project summary<span className={"sr-only"}> about {props.project.name}</span>
                         </AccordionTrigger>
                         <AccordionContent className={"flex flex-col px-(--card-spacing) pb-4"} keepMounted={true}>
                             <p className={"text-muted-foreground"}>{props.project.description}</p>
                             <div className={"flex flex-row flex-wrap gap-2"}>
                                 <ProjectTags tags={props.project.tags}/>
                             </div>
-                            <Link
-                                to={"/projects/$identifier"}
-                                params={{identifier: props.project.identifier}}
-                                className={cn(buttonVariants({variant: "outline"}), "self-start")}
-                            >
-                                Read more<span className={"sr-only"}> about {props.project.name}</span>
-                            </Link>
                         </AccordionContent>
                     </AccordionItem>
                 </Accordion>
