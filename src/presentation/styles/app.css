@@ -10,6 +10,8 @@
 }
 
 @custom-variant dark (&:is(.dark *));
+/* A mouse or trackpad is the main input, so hover is available. Touch screens, large tablets included, never match */
+@custom-variant mouse (@media (hover: hover) and (pointer: fine));
 
 @theme inline {
     --color-footer-foreground: var(--footer-foreground);

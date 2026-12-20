@@ -26,19 +26,18 @@ type Props = {
 }
 
 export default function ProjectImage(props: Readonly<Props>): ReactNode {
+    // A project may have one screenshot, a list of them or none
+    const screenshots = [props.image ?? []].flat()
+    const [first] = screenshots
+
     // No image, or an empty list of images
-    if (!props.image || ("length" in props.image && props.image.length === 0)) {
+    if (!first) {
         // return <Skeleton className={"size-full rounded-lg border"}/>
         return <div className={"size-full bg-muted/50 border-2 border-muted rounded-lg"}></div>
     }
 
-    // Single image
-    if ("source" in props.image) {
-        return <ZoomableImage screenshot={props.image}/>
-    }
-
-    // Multiple images
-    return <ImageCarousel screenshots={props.image} name={props.name}/>
+    // One or more images
+    return <ImageCarousel screenshots={screenshots} name={props.name}/>
 }
 
 function ImageCarousel(props: Readonly<{ screenshots: readonly ProjectScreenshot[], name: string }>): ReactNode {
@@ -54,6 +53,9 @@ function ImageCarousel(props: Readonly<{ screenshots: readonly ProjectScreenshot
     const [api, setApi] = useState<CarouselApi>()
     const [selected, setSelected] = useState(0)
     const [paused, setPaused] = useState(false)
+
+    // A single image has nothing to play or move between
+    const slideshow = props.screenshots.length > 1
 
     // Start paused for visitors who ask for less movement
     useEffect(() => setPaused(window.matchMedia("(prefers-reduced-motion: reduce)").matches), [])
@@ -74,7 +76,7 @@ function ImageCarousel(props: Readonly<{ screenshots: readonly ProjectScreenshot
     return (
         <Carousel
             opts={{loop: true}}
-            plugins={paused ? [] : [autoplay]}
+            plugins={paused || !slideshow ? [] : [autoplay]}
             setApi={setApi}
             aria-label={`${props.name} screenshots`}
             className={"group rounded-lg"}
@@ -90,21 +92,23 @@ function ImageCarousel(props: Readonly<{ screenshots: readonly ProjectScreenshot
                 ))}
             </CarouselContent>
 
-            {/* Sits over the bottom of the image, so every card is spaced the same */}
+            {/* Sits over the bottom of the image, so every card is spaced the same. Only a mouse needs hover to reveal it */}
             <div
-                className={"pointer-events-none absolute inset-x-0 bottom-2 flex justify-center opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100 pointer-coarse:opacity-100"}
+                className={"pointer-events-none absolute inset-x-0 bottom-2 flex justify-center transition-opacity mouse:opacity-0 mouse:group-focus-within:opacity-100 mouse:group-hover:opacity-100"}
             >
                 {/* Backed by its own colour, so it shows against any picture */}
                 <div className={"pointer-events-auto flex rounded-full bg-card/90 px-1 shadow-md"}>
-                    <button
+                    {slideshow && <button
                         type={"button"}
                         aria-label={`${paused ? "Play" : "Pause"} ${props.name} slideshow`}
                         onClick={() => setPaused(!paused)}
                         className={"flex size-6 pointer-coarse:size-9 cursor-pointer items-center justify-center rounded-full text-muted-foreground"}
                     >
                         {paused ? <Play aria-hidden={true} strokeWidth={1} className={"size-3.5 fill-current"}/> : <Pause aria-hidden={true} strokeWidth={1} className={"size-3.5 fill-current"}/>}
-                    </button>
-                    {props.screenshots.map((screenshot, index) => (
+                    </button>}
+                    {/* One image has no other to show, so its pill is only a marker */}
+                    {!slideshow && <span aria-hidden={true} className={"flex h-6 w-7 pointer-coarse:h-9 pointer-coarse:w-9 items-center justify-center"}><span className={"block h-2 w-6 rounded-full bg-primary"}/></span>}
+                    {slideshow && props.screenshots.map((screenshot, index) => (
                         <button
                             key={screenshot.source}
                             type={"button"}
