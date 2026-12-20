@@ -5,6 +5,7 @@ import ProjectIntroduction from "@/presentation/ui/projects/project-introduction
 import ProjectFilterBar from "@/presentation/ui/projects/project-filter-bar";
 import {ProjectFilter} from "@/domain/projects/project-filter";
 import {PROJECTS} from "@/infrastructure/static/projects";
+import {CONTACTS} from "@/infrastructure/static/contacts";
 import {TAGS} from "@/infrastructure/static/project-tags";
 import {pageHead} from "@/presentation/tanstack/router/page-head";
 import {projectListData} from "@/presentation/tanstack/router/structured-data";
@@ -55,7 +56,7 @@ function RouteComponent() {
         <ProjectSections projects={projects}>
             {/* The introduction beside the filter, stacked where the screen is narrow */}
             <div className={"grid items-start gap-10 lg:grid-cols-[18rem_1fr]"}>
-                <ProjectIntroduction/>
+                <ProjectIntroduction contacts={CONTACTS}/>
 
                 <ProjectFilterBar
                     available={AVAILABLE_TAGS}
