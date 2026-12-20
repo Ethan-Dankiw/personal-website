@@ -34,7 +34,7 @@ export const PROJECTS: readonly Project[] = [
     },
     {
         identifier: "time-keeper",
-        name: "TimeKeeper",
+        name: "Time Keeper",
         status: "in-progress",
         description: "A command line time tracker, being built to record elapsed time as auditable timestamps. It is designed to run any number of timers at once, and to let their history be inspected, corrected and checked for tampering.",
         writeUp: {
@@ -61,14 +61,14 @@ export const PROJECTS: readonly Project[] = [
     },
     {
         identifier: "big-integer",
-        name: "BigInteger",
+        name: "Big Integer",
         status: "in-progress",
         description: "A big integer that bit packs 4-bit digits into bytes, shorts, ints and longs, using the longest match first. For example, 6 digits are stored in a short (4 digits) and a byte (2 digits).",
         tags: [TAGS.java, TAGS.personal],
     },
     {
         identifier: "rust-hotkey",
-        name: "RustHotkey",
+        name: "Rust Hotkey",
         status: "in-progress",
         description: "A successor to RustMacro with a better project design. Heavily in progress.",
         writeUp: {
