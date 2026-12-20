@@ -17,6 +17,8 @@ type Props = {
     shown: number
     total: number
     onChange: (names: readonly string[]) => void
+    /** Another control for the list, which sits opposite the count */
+    children: ReactNode
 }
 
 /** Draw the card used to choose tags */
@@ -78,10 +80,14 @@ export default function ProjectFilterBar(props: Readonly<Props>): ReactNode {
                 })}
             </div>
 
-            {/* Always present, so that changes are announced */}
-            <p role={"status"} className={"border-t-2 border-muted px-4 py-2 text-sm text-muted-foreground"}>
-                {names.length > 0 ? `Showing ${props.shown} of ${props.total} projects` : `Showing all ${props.total} projects`}
-            </p>
+            <div className={"flex flex-wrap items-center justify-between gap-2 border-t-2 border-muted bg-muted/50 py-2 pr-2 pl-4"}>
+                {/* Always present, so that changes are announced */}
+                <p role={"status"} className={"text-sm text-muted-foreground"}>
+                    {names.length > 0 ? `Showing ${props.shown} of ${props.total} projects` : `Showing all ${props.total} projects`}
+                </p>
+
+                {props.children}
+            </div>
         </section>
     )
 }

@@ -9,7 +9,7 @@ import GithubIcon from "@/presentation/ui/icons/github-icon";
 type Props = {
     /** The ways to get in touch, of which GitHub is linked to */
     contacts: readonly Contact[]
-    /** The filter, which sits beside the text */
+    /** The controls, which sit beside the text */
     children: ReactNode
 }
 
@@ -18,7 +18,7 @@ export default function ProjectsIntroduction(props: Readonly<Props>): ReactNode 
     const github = props.contacts.find(contact => contact.kind === "github")
 
     return (
-        // The text beside the filter, stacked where the screen is narrow
+        // The text beside the controls, stacked where the screen is narrow
         <div className={"grid items-start gap-10 lg:grid-cols-[18rem_1fr]"}>
             <div className={"space-y-4"}>
                 <h1 className={"text-4xl font-bold"}>Projects</h1>
