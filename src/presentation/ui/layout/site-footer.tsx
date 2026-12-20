@@ -38,7 +38,7 @@ export default function SiteFooter(props: Readonly<Props>): ReactNode {
                 {/* Social Links */}
                 <section className={"flex justify-center bg-footer-1 dark:bg-footer-2 p-4 w-full"}>
                     <nav aria-label={"Contact links"}>
-                        <ul className={"flex flex-row flex-wrap justify-center gap-4"}>
+                        <ul className={"flex flex-row flex-wrap justify-center gap-4 pointer-coarse:gap-1"}>
                             {SOCIAL_ORDER.flatMap(kind => props.contacts.filter(contact => contact.kind === kind)).map(contact => (
                                 <li key={contact.kind}>
                                     <a
@@ -61,7 +61,7 @@ export default function SiteFooter(props: Readonly<Props>): ReactNode {
 
                 {/* Copyright Information */}
                 <section className={"flex justify-center bg-footer-2 dark:bg-footer-3 p-4 w-full"}>
-                    <div className={"flex flex-row flex-wrap justify-center gap-x-8 text-footer-foreground"}>
+                    <div className={"flex flex-row flex-wrap justify-center gap-x-8 text-center text-sm text-footer-foreground sm:text-base"}>
                         <p>Copyright &copy; 2026 Ethan Dankiw</p>
                         <p>All rights reserved</p>
                     </div>

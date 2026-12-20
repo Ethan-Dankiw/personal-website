@@ -32,7 +32,7 @@ export default function HomeHeroSection(): ReactNode {
             </div>
 
             {/* Calls to Action */}
-            <div className={"flex flex-row flex-wrap justify-center gap-3"}>
+            <div className={"flex flex-row flex-wrap justify-center gap-3 max-[22.5rem]:flex-col"}>
                 {/* View Projects */}
                 <Link to={"/projects"} className={cn(buttonVariants({variant: "default", size: "lg"}), "gap-2")}>
                     <PanelsTopLeft/>

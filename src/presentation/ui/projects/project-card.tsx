@@ -62,7 +62,7 @@ export default function ProjectCard(props: Readonly<Props>): ReactNode {
                         <AccordionTrigger
                             heading={<h4/>}
                             // Closed, it is the bottom of the card, so it follows the rounded corners
-                            className={"cursor-pointer rounded-none px-(--card-spacing) aria-[expanded=false]:rounded-b-xl"}
+                            className={"cursor-pointer pointer-coarse:min-h-11 rounded-none px-(--card-spacing) aria-[expanded=false]:rounded-b-xl"}
                         >
                             Details<span className={"sr-only"}> about {props.project.name}</span>
                         </AccordionTrigger>
