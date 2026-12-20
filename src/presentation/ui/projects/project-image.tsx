@@ -10,6 +10,7 @@ import {
 import {Project} from "@/domain/projects/project";
 import type {ProjectScreenshot} from "@/domain/projects/project-screenshot";
 import {cn} from "@/presentation/shadcn/lib/utils";
+import {publicPath} from "@/presentation/public-path";
 import {
     Dialog,
     DialogContent,
@@ -144,7 +145,7 @@ export function ZoomableImage(props: Readonly<{ screenshot: ProjectScreenshot }>
                 className={"relative block size-full cursor-zoom-in overflow-hidden rounded-lg bg-muted/50 outline-none after:pointer-events-none after:absolute after:inset-0 after:rounded-lg after:border-2 after:border-muted focus-visible:after:border-ring focus-visible:after:ring-3 focus-visible:after:ring-ring/50 focus-visible:after:ring-inset"}
             >
                 <img
-                    src={props.screenshot.source}
+                    src={publicPath(props.screenshot.source)}
                     alt={props.screenshot.title}
                     loading={"lazy"}
                     decoding={"async"}
@@ -159,7 +160,7 @@ export function ZoomableImage(props: Readonly<{ screenshot: ProjectScreenshot }>
                 </DialogHeader>
                 {/* Gives up height on a short screen, so the popout fits without scrolling */}
                 <div className={"flex min-h-16 flex-col items-center rounded-lg bg-card shadow-md"}>
-                    <img src={props.screenshot.source} alt={props.screenshot.title} className={"max-h-[80dvh] min-h-0 max-w-full object-contain"}/>
+                    <img src={publicPath(props.screenshot.source)} alt={props.screenshot.title} className={"max-h-[80dvh] min-h-0 max-w-full object-contain"}/>
                 </div>
                 {/* The footer reaches past the padding on both sides, hence the extra 2rem */}
                 <DialogFooter className={"w-0 min-w-[calc(100%+2rem)] flex-col!"}>

@@ -14,6 +14,7 @@ import {
     LocalStorageThemePreferenceStore,
     THEME_PREFERENCE_KEY,
 } from "@/infrastructure/local-storage/local-storage-theme-preference-store";
+import {publicPath} from "@/presentation/public-path";
 import {TanStackDevtools} from "@tanstack/react-devtools";
 import {TanStackRouterDevtools} from "@tanstack/react-router-devtools";
 
@@ -79,11 +80,11 @@ export const Route = createRootRoute({
                 //
                 rel: 'icon',
                 type: 'image/svg+xml',
-                href: '/favicon.svg'
+                href: publicPath('/favicon.svg')
             },
-            {rel: 'icon', sizes: '48x48', href: '/favicon.ico'},
-            {rel: 'apple-touch-icon', href: '/apple-touch-icon.png'},
-            {rel: 'manifest', href: '/site.webmanifest'}
+            {rel: 'icon', sizes: '48x48', href: publicPath('/favicon.ico')},
+            {rel: 'apple-touch-icon', href: publicPath('/apple-touch-icon.png')},
+            {rel: 'manifest', href: publicPath('/site.webmanifest')}
         ],
     })
 })
