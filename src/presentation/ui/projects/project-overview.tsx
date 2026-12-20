@@ -23,10 +23,29 @@ export default function ProjectOverview(props: Readonly<Props>): ReactNode {
                 <span>All projects</span>
             </Link>
 
-            <h1 className={"text-4xl font-bold"}>{project.name}</h1>
+            {/* The link wraps under a name too long to share its row */}
+            <div className={"flex flex-wrap items-start justify-between gap-4"}>
+                {/* The rule stays with the name, even when the link wraps */}
+                <div className={"space-y-4"}>
+                    <h1 className={"text-4xl font-bold"}>{project.name}</h1>
 
-            {/* Accent Rule */}
-            <span aria-hidden={true} className={"block h-1 w-16 rounded-full bg-tertiary-highlight"}/>
+                    {/* Accent Rule */}
+                    <span aria-hidden={true} className={"block h-1 w-16 rounded-full bg-tertiary-highlight"}/>
+                </div>
+
+                {project.link && (
+                    <a
+                        href={project.link}
+                        target={"_blank"}
+                        rel={"noopener noreferrer"}
+                        className={cn(buttonVariants({variant: "outline", size: "lg"}), "gap-2")}
+                    >
+                        <SquareArrowUpRightExit/>
+                        <span>View the code</span>
+                        <span className={"sr-only"}> (opens in a new tab)</span>
+                    </a>
+                )}
+            </div>
 
             <p className={"text-muted-foreground"}>{project.description}</p>
 
@@ -34,19 +53,6 @@ export default function ProjectOverview(props: Readonly<Props>): ReactNode {
                 <Badge>{ProjectStatus.format(project.status)}</Badge>
                 <ProjectTags tags={project.tags}/>
             </div>
-
-            {project.link && (
-                <a
-                    href={project.link}
-                    target={"_blank"}
-                    rel={"noopener noreferrer"}
-                    className={cn(buttonVariants({variant: "default", size: "lg"}), "gap-2")}
-                >
-                    <SquareArrowUpRightExit/>
-                    <span>View the code</span>
-                    <span className={"sr-only"}> (opens in a new tab)</span>
-                </a>
-            )}
         </header>
     )
 }
