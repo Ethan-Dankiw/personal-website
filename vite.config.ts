@@ -19,6 +19,10 @@ export default defineConfig({
                 routesDirectory: "presentation/tanstack/router/routes",
                 generatedRouteTree: "presentation/tanstack/router/route-tree.gen.ts"
             },
+            // Write the not found page where static hosts look for it
+            pages: [
+                {path: "/404", prerender: {enabled: true, outputPath: "/404.html"}}
+            ],
             prerender: {
                 // Switch to true to enable prerendering
                 enabled: true,
