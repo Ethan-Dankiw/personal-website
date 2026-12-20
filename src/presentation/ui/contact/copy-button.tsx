@@ -7,6 +7,8 @@ type Props = {
     text: string
     /** What the button says before it is clicked */
     label: string
+    /** Added for screen readers, where several buttons would otherwise sound alike */
+    context?: string
 }
 
 export default function CopyButton(props: Readonly<Props>): ReactNode {
@@ -37,9 +39,14 @@ export default function CopyButton(props: Readonly<Props>): ReactNode {
     }[outcome]
 
     return (
-        <Button variant={"ghost"} onClick={() => void copy()} aria-live={"polite"}>
-            {icon}
-            <span>{label}</span>
-        </Button>
+        <>
+            <Button variant={"ghost"} onClick={() => void copy()}>
+                {icon}
+                <span>{label}</span>
+                {outcome === "idle" && props.context && <span className={"sr-only"}> for {props.context}</span>}
+            </Button>
+            {/* Announces the outcome, which a change of button text does not do reliably */}
+            <span role={"status"} className={"sr-only"}>{outcome === "idle" ? "" : label}</span>
+        </>
     )
 }

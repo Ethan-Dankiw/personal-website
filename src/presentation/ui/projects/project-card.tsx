@@ -29,7 +29,7 @@ export default function ProjectCard(props: Readonly<Props>): ReactNode {
         <Card className={"shadow-md ring-2 ring-muted"}>
             <CardHeader className={"min-h-8 content-center items-center"}>
                 <CardTitle>
-                    <h4>{props.project.name}</h4>
+                    <h3>{props.project.name}</h3>
                 </CardTitle>
                 {props.project.link && (
                     <CardAction className={"row-span-1 self-center"}>
@@ -38,7 +38,7 @@ export default function ProjectCard(props: Readonly<Props>): ReactNode {
                             href={props.project.link}
                             target={"_blank"}
                             rel={"noopener noreferrer"}
-                            aria-label={`View ${props.project.name}`}
+                            aria-label={`View ${props.project.name} (opens in a new tab)`}
                             className={cn(buttonVariants({variant: "outline", size: "icon"}))}
                         >
                             <SquareArrowUpRightExit/>
@@ -50,7 +50,7 @@ export default function ProjectCard(props: Readonly<Props>): ReactNode {
             {/* Project Image */}
             <CardContent>
                 <div className={"aspect-video w-full rounded-lg"}>
-                    <ProjectImage image={props.project.image}/>
+                    <ProjectImage image={props.project.image} name={props.project.name}/>
                 </div>
             </CardContent>
 
@@ -58,7 +58,9 @@ export default function ProjectCard(props: Readonly<Props>): ReactNode {
             <CardFooter className={"border-t-2 border-muted py-0"}>
                 <Accordion>
                     <AccordionItem value={"details"}>
-                        <AccordionTrigger className={"cursor-pointer"}>Details</AccordionTrigger>
+                        <AccordionTrigger heading={<h4/>} className={"cursor-pointer"}>
+                            Details<span className={"sr-only"}> about {props.project.name}</span>
+                        </AccordionTrigger>
                         <AccordionContent className={"flex flex-col pb-4"} keepMounted={true}>
                             <p className={"text-muted-foreground"}>{props.project.description}</p>
                             <div className={"flex flex-row flex-wrap gap-2"}>

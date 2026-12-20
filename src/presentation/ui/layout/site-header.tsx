@@ -28,7 +28,7 @@ export default function SiteHeader(): ReactNode {
 
                 {/* Page Navigation Links */}
                 <section className={"flex items-center gap-1 sm:gap-2"}>
-                    <nav>
+                    <nav aria-label={"Main"}>
                         <ul className={"flex flex-wrap gap-0 text-sm sm:gap-2"}>
                             <li>
                                 <Link to={"/projects"} activeOptions={{exact: true}} className={cn(HEADER_LINK, ACTIVE_UNDERLINE)}>

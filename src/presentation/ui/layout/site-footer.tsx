@@ -37,7 +37,7 @@ export default function SiteFooter(props: Readonly<Props>): ReactNode {
             <div className={"flex w-full flex-col"}>
                 {/* Social Links */}
                 <section className={"flex justify-center bg-footer-1 dark:bg-footer-2 p-4 w-full"}>
-                    <nav>
+                    <nav aria-label={"Contact links"}>
                         <ul className={"flex flex-row flex-wrap justify-center gap-4"}>
                             {SOCIAL_ORDER.flatMap(kind => props.contacts.filter(contact => contact.kind === kind)).map(contact => (
                                 <li key={contact.kind}>
@@ -48,7 +48,10 @@ export default function SiteFooter(props: Readonly<Props>): ReactNode {
                                         className={FOOTER_LINK}
                                     >
                                         {ICONS[contact.kind]}
+                                        {/* Tells the two identical usernames apart when read aloud */}
+                                        <span className={"sr-only"}>{contact.name}: </span>
                                         <span>{contact.handle}</span>
+                                        {contact.kind !== "email" && <span className={"sr-only"}> (opens in a new tab)</span>}
                                     </a>
                                 </li>
                             ))}

@@ -63,7 +63,7 @@ export default function ContactCard(props: Readonly<Props>): ReactNode {
                 >
                     {appearance.action}
                 </a>
-                <CopyButton text={props.contact.handle} label={appearance.label}/>
+                <CopyButton text={props.contact.handle} label={appearance.label} context={props.contact.name}/>
             </CardContent>
         </Card>
     )
