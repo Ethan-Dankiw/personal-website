@@ -13,6 +13,23 @@ export const PROJECTS: readonly Project[] = [
         name: "Rust Minecraft",
         status: "in-progress",
         description: "A Minecraft clone written in Rust, to be rendered with Vulkan. Built with domain-driven design and a hexagonal architecture, and still at an early stage.",
+        writeUp: {
+            problem: [
+                "I have been a huge fan of Minecraft for over 10 years, and I have always wondered what it takes to create a game like it. A block game is deceptively simple until you look at rendering, data oriented design, the CPU and GPU optimisations needed to raise the frame rate, and the shaders behind the visuals. All of it interested me, but it seemed far out of reach, and I wanted to give it my best shot.",
+                "I chose Rust because it is low level and I want to understand it better, and I have not been a huge fan of C++ pointers. I also really like how it separates structs from their implementations, and how it handles errors with results.",
+                "I had been interested in Vulkan for a while, and I did not want to use an engine or OpenGL because I want to understand how everything works. Using what someone else wrote would have been quicker, but it would only be kicking the can down the road, since I would still need to understand how that engine or renderer worked.",
+            ],
+            design: [
+                "It is a Rust workspace following domain-driven design and a hexagonal architecture, with the renderer in a crate of its own. I am talking to Vulkan through vulkanalia, with as few layers between the game and the GPU as is reasonable.",
+                "Vulkan needs unsafe code, so the renderer is the only crate allowed to use it, and none of the Vulkan types appear in its public interface. Each Vulkan object is wrapped in its own type, with its own errors, and is destroyed when it is dropped.",
+                "The shaders are written in Slang and compiled while the project builds, so a broken shader fails the build instead of the game. In debug builds, the Vulkan validation messages go to the logger.",
+                "So far it opens a window and sets Vulkan up as far as the images it will draw into. Nothing is drawn yet, and the game itself has not been started.",
+            ],
+            lessons: [
+                "Vulkan has been harder than I expected, because there is just so much to do. I understand that it is not meant to do things for you and that everything is explicit, but I did not realise how much goes into drawing a few pixels to the screen with the GPU.",
+                "I have not reached the meat of the project yet, and the renderer is not finished, so it is too early to say what I would do differently.",
+            ],
+        },
         tags: [TAGS.rust, TAGS.vulkan, TAGS.personal],
     },
     {
