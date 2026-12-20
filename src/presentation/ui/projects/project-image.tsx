@@ -90,36 +90,42 @@ function ImageCarousel(props: Readonly<{ screenshots: readonly ProjectScreenshot
                 ))}
             </CarouselContent>
 
-            {/* Sits in the gap below the image, so the card keeps its height */}
+            {/* Sits over the bottom of the image, so every card is spaced the same */}
             <div
-                className={"absolute inset-x-0 top-full -mt-1.5 flex justify-center opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100 pointer-coarse:opacity-100"}
+                className={"pointer-events-none absolute inset-x-0 bottom-2 flex justify-center opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100 pointer-coarse:opacity-100"}
             >
-                <button
-                    type={"button"}
-                    aria-label={`${paused ? "Play" : "Pause"} ${props.name} slideshow`}
-                    onClick={() => setPaused(!paused)}
-                    className={"flex size-6 cursor-pointer items-center justify-center rounded-full text-muted-foreground"}
-                >
-                    {paused ? <Play aria-hidden={true} className={"size-3"}/> : <Pause aria-hidden={true} className={"size-3"}/>}
-                </button>
-                {props.screenshots.map((screenshot, index) => (
+                {/* Backed by its own colour, so it shows against any picture */}
+                <div className={"pointer-events-auto flex rounded-full bg-card/90 px-1 shadow-md"}>
                     <button
-                        key={screenshot.source}
                         type={"button"}
-                        aria-label={`Show ${screenshot.title}`}
-                        aria-current={index === selected}
-                        onClick={() => api?.scrollTo(index)}
-                        // Large enough to tap, however small the circle inside it
-                        className={"group/circle flex h-6 min-w-6 cursor-pointer items-center justify-center rounded-full px-0.5"}
+                        aria-label={`${paused ? "Play" : "Pause"} ${props.name} slideshow`}
+                        onClick={() => setPaused(!paused)}
+                        className={"flex size-6 cursor-pointer items-center justify-center rounded-full text-muted-foreground"}
                     >
-                        <span
-                            className={cn(
-                                "block h-2 rounded-full transition-all duration-300",
-                                index === selected ? "w-6 bg-primary" : "w-2 bg-foreground/20 group-hover/circle:bg-foreground/40"
-                            )}
-                        />
+                        {paused ? <Play aria-hidden={true} strokeWidth={1} className={"size-3.5 fill-current"}/> : <Pause aria-hidden={true} strokeWidth={1} className={"size-3.5 fill-current"}/>}
                     </button>
-                ))}
+                    {props.screenshots.map((screenshot, index) => (
+                        <button
+                            key={screenshot.source}
+                            type={"button"}
+                            aria-label={`Show ${screenshot.title}`}
+                            aria-current={index === selected}
+                            onClick={() => api?.scrollTo(index)}
+                            // Both widths change at the same rate, so together they never do
+                        className={cn(
+                            "group/circle flex h-6 cursor-pointer items-center justify-center rounded-full transition-[width] duration-300",
+                            index === selected ? "w-7" : "w-6"
+                        )}
+                        >
+                            <span
+                                className={cn(
+                                    "block h-2 rounded-full transition-all duration-300",
+                                    index === selected ? "w-6 bg-primary" : "w-2 bg-foreground/20 group-hover/circle:bg-foreground/40"
+                                )}
+                            />
+                        </button>
+                    ))}
+                </div>
             </div>
         </Carousel>
     )
