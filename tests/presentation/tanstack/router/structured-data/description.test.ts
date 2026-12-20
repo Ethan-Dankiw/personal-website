@@ -51,6 +51,16 @@ describe("structured data description", () => {
         expect(data.url).toBe("https://example.test/contact")
     })
 
+    /** Test that a project page is described with its own address */
+    it("test_structured_data_description_with_single_project_and_expect_own_address", async () => {
+        const {projectData} = await load("https://example.test")
+
+        const data = projectData(PROJECT)
+
+        expect(data.url).toBe("https://example.test/projects/example")
+        expect(data.name).toBe("Example")
+    })
+
     /** Test that projects are listed as source code, numbered from 1 */
     it("test_structured_data_description_with_project_and_expect_source_code_entry", async () => {
         const {projectListData} = await load("")

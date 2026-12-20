@@ -13,6 +13,14 @@ describe("static projects content", () => {
         expect(new Set(identifiers).size).toBe(identifiers.length)
     })
 
+    /** Test that every identifier can be used as part of an address without being escaped */
+    it("test_projects_content_with_any_identifier_and_expect_address_safe", () => {
+        // Find those holding anything but lowercase letters, digits and hyphens
+        const unsafe = PROJECTS.map(project => project.identifier).filter(identifier => !/^[a-z0-9-]+$/.test(identifier))
+
+        expect(unsafe).toEqual([])
+    })
+
     /** Test that every screenshot points at a file that will be served */
     it("test_projects_content_with_any_screenshot_and_expect_existing_file", () => {
         // Collect the pictures, whether a project has one or many
