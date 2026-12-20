@@ -11,12 +11,14 @@ import ProjectGrid from "@/presentation/ui/projects/project-grid";
 
 type Props = {
     projects: readonly Project[]
+    /** Drawn above the sections */
+    children?: ReactNode
 }
 
 export default function ProjectSections(props: Readonly<Props>): ReactNode {
     return (
         <div className={"space-y-8"}>
-            <h1 className={"text-4xl font-bold"}>Projects</h1>
+            {props.children}
 
             {/* Every section starts open, and they open and close independently */}
             <Accordion multiple={true} defaultValue={[...ProjectStatus.ALL]} className={"gap-8"}>
