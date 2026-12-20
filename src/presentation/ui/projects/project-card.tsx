@@ -19,6 +19,8 @@ import {buttonVariants} from "@/presentation/shadcn/components/ui/button";
 import {SquareArrowUpRightExit} from "lucide-react";
 import ProjectImage from "@/presentation/ui/projects/project-image";
 import {cn} from "cn";
+import {Link} from "@tanstack/react-router";
+import {ANIMATED_UNDERLINE} from "@/presentation/ui/layout/link-styles";
 
 type Props = {
     project: Project
@@ -29,7 +31,11 @@ export default function ProjectCard(props: Readonly<Props>): ReactNode {
         <Card className={"shadow-md ring-2 ring-muted"}>
             <CardHeader className={"min-h-8 content-center items-center"}>
                 <CardTitle>
-                    <h3>{props.project.name}</h3>
+                    <h3>
+                        <Link to={"/projects/$identifier"} params={{identifier: props.project.identifier}} className={ANIMATED_UNDERLINE}>
+                            {props.project.name}
+                        </Link>
+                    </h3>
                 </CardTitle>
                 {props.project.link && (
                     <CardAction className={"row-span-1 self-center"}>
@@ -73,6 +79,13 @@ export default function ProjectCard(props: Readonly<Props>): ReactNode {
                                     <Badge key={tag} variant={"secondary"} className={"capitalize"}>{tag}</Badge>
                                 ))}
                             </div>
+                            <Link
+                                to={"/projects/$identifier"}
+                                params={{identifier: props.project.identifier}}
+                                className={cn(buttonVariants({variant: "outline"}), "self-start")}
+                            >
+                                Read more<span className={"sr-only"}> about {props.project.name}</span>
+                            </Link>
                         </AccordionContent>
                     </AccordionItem>
                 </Accordion>

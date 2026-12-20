@@ -30,7 +30,7 @@ export default function SiteHeader(): ReactNode {
                 <nav aria-label={"Main"} className={"order-3 w-full sm:order-2 sm:ml-auto sm:w-auto"}>
                     <ul className={"grid grid-cols-3 justify-items-center text-sm sm:flex sm:gap-2"}>
                         <li>
-                            <Link to={"/projects"} activeOptions={{exact: true}} className={cn(HEADER_LINK, ACTIVE_UNDERLINE)}>
+                            <Link to={"/projects"} className={cn(HEADER_LINK, ACTIVE_UNDERLINE)}>
                                 Projects
                             </Link>
                         </li>

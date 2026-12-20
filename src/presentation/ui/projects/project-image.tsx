@@ -132,7 +132,7 @@ function ImageCarousel(props: Readonly<{ screenshots: readonly ProjectScreenshot
 }
 
 /** Draw the whole image within its frame, and show it larger when clicked */
-function  ZoomableImage(props: Readonly<{ screenshot: ProjectScreenshot }>): ReactNode {
+export function ZoomableImage(props: Readonly<{ screenshot: ProjectScreenshot }>): ReactNode {
     return (
         <Dialog>
             <DialogTrigger

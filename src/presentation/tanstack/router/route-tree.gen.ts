@@ -14,6 +14,7 @@ import { Route as R404RouteImport } from './routes/404'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as ResumeRouteImport } from './routes/resume'
+import { Route as ProjectsIdentifierRouteImport } from './routes/projects_.$identifier'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -40,6 +41,11 @@ const ResumeRoute = ResumeRouteImport.update({
   path: '/resume',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProjectsIdentifierRoute = ProjectsIdentifierRouteImport.update({
+  id: '/projects_/$identifier',
+  path: '/projects/$identifier',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -47,6 +53,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/projects': typeof ProjectsRoute
   '/resume': typeof ResumeRoute
+  '/projects/$identifier': typeof ProjectsIdentifierRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -54,6 +61,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/projects': typeof ProjectsRoute
   '/resume': typeof ResumeRoute
+  '/projects/$identifier': typeof ProjectsIdentifierRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -62,13 +70,33 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/projects': typeof ProjectsRoute
   '/resume': typeof ResumeRoute
+  '/projects_/$identifier': typeof ProjectsIdentifierRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/404' | '/contact' | '/projects' | '/resume'
+  fullPaths:
+    | '/'
+    | '/404'
+    | '/contact'
+    | '/projects'
+    | '/resume'
+    | '/projects/$identifier'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/404' | '/contact' | '/projects' | '/resume'
-  id: '__root__' | '/' | '/404' | '/contact' | '/projects' | '/resume'
+  to:
+    | '/'
+    | '/404'
+    | '/contact'
+    | '/projects'
+    | '/resume'
+    | '/projects/$identifier'
+  id:
+    | '__root__'
+    | '/'
+    | '/404'
+    | '/contact'
+    | '/projects'
+    | '/resume'
+    | '/projects_/$identifier'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -77,6 +105,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   ProjectsRoute: typeof ProjectsRoute
   ResumeRoute: typeof ResumeRoute
+  ProjectsIdentifierRoute: typeof ProjectsIdentifierRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -116,6 +145,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResumeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/projects_/$identifier': {
+      id: '/projects_/$identifier'
+      path: '/projects/$identifier'
+      fullPath: '/projects/$identifier'
+      preLoaderRoute: typeof ProjectsIdentifierRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -125,6 +161,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   ProjectsRoute: ProjectsRoute,
   ResumeRoute: ResumeRoute,
+  ProjectsIdentifierRoute: ProjectsIdentifierRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

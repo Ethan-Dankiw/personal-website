@@ -33,6 +33,23 @@ export function contactData(contacts: readonly Contact[]) {
     return {"@context": CONTEXT, "@type": "ContactPage", url: address("/contact"), mainEntity: person(contacts)}
 }
 
+/** Describe one project as source code */
+function sourceCode(project: Project) {
+    return {
+        "@type": "SoftwareSourceCode",
+        name: project.name,
+        description: project.description,
+        codeRepository: project.link,
+        keywords: project.tags.join(", "),
+        author: {"@type": "Person", name: "Ethan Dankiw"},
+    }
+}
+
+/** Describe the page of one project */
+export function projectData(project: Project) {
+    return {"@context": CONTEXT, url: address(`/projects/${project.identifier}`), ...sourceCode(project)}
+}
+
 /** Describe the projects as a list of source code */
 export function projectListData(projects: readonly Project[]) {
     return {
@@ -44,14 +61,7 @@ export function projectListData(projects: readonly Project[]) {
             itemListElement: projects.map((project, index) => ({
                 "@type": "ListItem",
                 position: index + 1,
-                item: {
-                    "@type": "SoftwareSourceCode",
-                    name: project.name,
-                    description: project.description,
-                    codeRepository: project.link,
-                    keywords: project.tags.join(", "),
-                    author: {"@type": "Person", name: "Ethan Dankiw"},
-                },
+                item: sourceCode(project),
             })),
         },
     }
