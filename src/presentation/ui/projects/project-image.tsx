@@ -1,5 +1,6 @@
 import {ReactNode, useEffect, useState} from "react";
 import Autoplay from "embla-carousel-autoplay";
+import {Pause, Play} from "lucide-react";
 import {
     Carousel,
     type CarouselApi,
@@ -20,6 +21,8 @@ import {
 
 type Props = {
     image: Project["image"]
+    /** The project name, which tells one carousel from another */
+    name: string
 }
 
 export default function ProjectImage(props: Readonly<Props>): ReactNode {
@@ -35,10 +38,10 @@ export default function ProjectImage(props: Readonly<Props>): ReactNode {
     }
 
     // Multiple images
-    return <ImageCarousel screenshots={props.image}/>
+    return <ImageCarousel screenshots={props.image} name={props.name}/>
 }
 
-function ImageCarousel(props: Readonly<{ screenshots: readonly ProjectScreenshot[] }>): ReactNode {
+function ImageCarousel(props: Readonly<{ screenshots: readonly ProjectScreenshot[], name: string }>): ReactNode {
     // Each carousel needs its own plugin instance, kept across renders
     const [autoplay] = useState(() => Autoplay({
         delay: 3000,
@@ -50,6 +53,10 @@ function ImageCarousel(props: Readonly<{ screenshots: readonly ProjectScreenshot
 
     const [api, setApi] = useState<CarouselApi>()
     const [selected, setSelected] = useState(0)
+    const [paused, setPaused] = useState(false)
+
+    // Start paused for visitors who ask for less movement
+    useEffect(() => setPaused(window.matchMedia("(prefers-reduced-motion: reduce)").matches), [])
 
     // Keep the pill in step with the visible slide
     useEffect(() => {
@@ -65,10 +72,17 @@ function ImageCarousel(props: Readonly<{ screenshots: readonly ProjectScreenshot
     }, [api])
 
     return (
-        <Carousel opts={{loop: true}} plugins={[autoplay]} setApi={setApi} className={"group rounded-lg"}>
+        <Carousel
+            opts={{loop: true}}
+            plugins={paused ? [] : [autoplay]}
+            setApi={setApi}
+            aria-label={`${props.name} screenshots`}
+            className={"group rounded-lg"}
+        >
             <CarouselContent>
-                {props.screenshots.map(screenshot => (
-                    <CarouselItem key={screenshot.source}>
+                {props.screenshots.map((screenshot, index) => (
+                    // Slides out of view cannot be reached by keyboard or screen reader
+                    <CarouselItem key={screenshot.source} inert={index !== selected}>
                         <div className={"aspect-video w-full rounded-lg"}>
                             <ZoomableImage screenshot={screenshot}/>
                         </div>
@@ -78,8 +92,16 @@ function ImageCarousel(props: Readonly<{ screenshots: readonly ProjectScreenshot
 
             {/* Sits in the gap below the image, so the card keeps its height */}
             <div
-                className={"absolute inset-x-0 top-full flex justify-center opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100 pointer-coarse:opacity-100"}
+                className={"absolute inset-x-0 top-full -mt-1.5 flex justify-center opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100 pointer-coarse:opacity-100"}
             >
+                <button
+                    type={"button"}
+                    aria-label={`${paused ? "Play" : "Pause"} ${props.name} slideshow`}
+                    onClick={() => setPaused(!paused)}
+                    className={"flex size-6 cursor-pointer items-center justify-center rounded-full text-muted-foreground"}
+                >
+                    {paused ? <Play aria-hidden={true} className={"size-3"}/> : <Pause aria-hidden={true} className={"size-3"}/>}
+                </button>
                 {props.screenshots.map((screenshot, index) => (
                     <button
                         key={screenshot.source}
@@ -87,11 +109,12 @@ function ImageCarousel(props: Readonly<{ screenshots: readonly ProjectScreenshot
                         aria-label={`Show ${screenshot.title}`}
                         aria-current={index === selected}
                         onClick={() => api?.scrollTo(index)}
-                        className={"group/circle cursor-pointer px-0.5 py-1 outline-none"}
+                        // Large enough to tap, however small the circle inside it
+                        className={"group/circle flex h-6 min-w-6 cursor-pointer items-center justify-center rounded-full px-0.5"}
                     >
                         <span
                             className={cn(
-                                "block h-2 rounded-full transition-all duration-300 group-focus-visible/circle:ring-3 group-focus-visible/circle:ring-ring/50",
+                                "block h-2 rounded-full transition-all duration-300",
                                 index === selected ? "w-6 bg-primary" : "w-2 bg-foreground/20 group-hover/circle:bg-foreground/40"
                             )}
                         />
