@@ -29,6 +29,13 @@ describe("static projects content", () => {
         expect(repeated).toEqual([])
     })
 
+    /** Test that no tag name holds a comma, which separates the chosen tags in an address */
+    it("test_projects_content_with_any_tag_name_and_expect_no_comma", () => {
+        const names = PROJECTS.flatMap(project => project.tags.map(tag => tag.name))
+
+        expect(names.filter(name => name.includes(","))).toEqual([])
+    })
+
     /** Test that every screenshot points at a file that will be served */
     it("test_projects_content_with_any_screenshot_and_expect_existing_file", () => {
         // Collect the pictures, whether a project has one or many
