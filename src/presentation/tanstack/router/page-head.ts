@@ -19,6 +19,8 @@ export function pageHead(page: Page) {
             {property: "og:site_name", content: "Ethan Dankiw"},
             {property: "og:title", content: page.title},
             {property: "og:description", content: page.description},
+            {name: "twitter:title", content: page.title},
+            {name: "twitter:description", content: page.description},
             // Previews need full addresses, so these are left out until the address is known
             ...(SITE_URL ? [
                 {property: "og:url", content: `${SITE_URL}${page.path}`},
@@ -26,6 +28,8 @@ export function pageHead(page: Page) {
                 {property: "og:image:width", content: "1200"},
                 {property: "og:image:height", content: "630"},
                 {name: "twitter:card", content: "summary_large_image"},
+                {name: "twitter:url", content: `${SITE_URL}${page.path}`},
+                {name: "twitter:image", content: `${SITE_URL}/preview.png`},
             ] : []),
         ],
     }
