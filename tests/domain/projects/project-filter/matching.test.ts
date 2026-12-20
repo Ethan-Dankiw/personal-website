@@ -3,7 +3,7 @@ import type {Project} from "@/domain/projects/project"
 import {ProjectFilter} from "@/domain/projects/project-filter"
 import type {ProjectTag} from "@/domain/projects/project-tag"
 
-/** Represents tags to choose between, two of one category and one of another */
+/** Represents tags to choose between */
 const RUST: ProjectTag = {name: "Rust", category: "language"}
 const JAVA: ProjectTag = {name: "Java", category: "language"}
 const LINUX: ProjectTag = {name: "Linux", category: "platform"}
@@ -22,12 +22,12 @@ describe("project filter matching", () => {
         expect(ProjectFilter.matches([JAVA], PROJECT)).toBe(false)
     })
 
-    /** Test that either of two tags from one category will do */
-    it("test_project_filter_matching_with_one_of_two_languages_and_expect_true", () => {
-        expect(ProjectFilter.matches([JAVA, RUST], PROJECT)).toBe(true)
+    /** Test that having one of two chosen tags is not enough, even within a category */
+    it("test_project_filter_matching_with_one_of_two_languages_and_expect_false", () => {
+        expect(ProjectFilter.matches([JAVA, RUST], PROJECT)).toBe(false)
     })
 
-    /** Test that a second category narrows the choice */
+    /** Test that a tag of another category narrows the choice too */
     it("test_project_filter_matching_with_unmatched_second_category_and_expect_false", () => {
         expect(ProjectFilter.matches([RUST, LINUX], PROJECT)).toBe(false)
     })

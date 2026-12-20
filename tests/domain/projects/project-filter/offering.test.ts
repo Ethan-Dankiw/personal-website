@@ -20,9 +20,14 @@ describe("project filter offering", () => {
         expect(ProjectFilter.offers([JAVA], LINUX, PROJECTS)).toBe(false)
     })
 
-    /** Test that a second language is offered, as it widens the choice */
-    it("test_project_filter_offering_with_second_language_and_expect_true", () => {
-        expect(ProjectFilter.offers([JAVA], RUST, PROJECTS)).toBe(true)
+    /** Test that a tag sharing a project with the chosen one is offered */
+    it("test_project_filter_offering_with_shared_platform_and_expect_true", () => {
+        expect(ProjectFilter.offers([RUST], LINUX, PROJECTS)).toBe(true)
+    })
+
+    /** Test that a tag of the same category is not offered when no project has both */
+    it("test_project_filter_offering_with_unshared_language_and_expect_false", () => {
+        expect(ProjectFilter.offers([JAVA], RUST, PROJECTS)).toBe(false)
     })
 
     /** Test that a language is not offered when nothing on the chosen platform uses it */
