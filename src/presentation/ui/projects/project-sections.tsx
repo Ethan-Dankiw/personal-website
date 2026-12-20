@@ -15,31 +15,35 @@ type Props = {
 
 export default function ProjectSections(props: Readonly<Props>): ReactNode {
     return (
-        // Every section starts open, and they open and close independently
-        <Accordion multiple={true} defaultValue={[...ProjectStatus.ALL]} className={"gap-8"}>
-            {ProjectStatus.ALL.map(status => {
-                const projects = props.projects.filter(project => project.status === status)
+        <div className={"space-y-8"}>
+            <h1 className={"text-4xl font-bold"}>Projects</h1>
 
-                // Leave out a heading that would have nothing below it
-                if (projects.length === 0) {
-                    return null
-                }
+            {/* Every section starts open, and they open and close independently */}
+            <Accordion multiple={true} defaultValue={[...ProjectStatus.ALL]} className={"gap-8"}>
+                {ProjectStatus.ALL.map(status => {
+                    const projects = props.projects.filter(project => project.status === status)
 
-                return (
-                    <AccordionItem key={status} value={status} className={"not-last:border-b-0"}>
-                        <AccordionTrigger
-                            className={"cursor-pointer items-center border-2 border-muted bg-card px-4 py-3 text-2xl font-bold shadow-md hover:bg-card/30 hover:no-underline **:data-[slot=accordion-trigger-icon]:size-6 **:data-[slot=accordion-trigger-icon]:text-foreground"}
-                        >
-                            {ProjectStatus.format(status)}
-                        </AccordionTrigger>
-                        {/* Stay mounted so closed sections are still pre-rendered. The height follows
-                            the content, so a card can expand. The padding keeps card shadows unclipped */}
-                        <AccordionContent keepMounted={true} className={"h-auto px-1 pt-4 pb-6"}>
-                            <ProjectGrid projects={projects}/>
-                        </AccordionContent>
-                    </AccordionItem>
-                )
-            })}
-        </Accordion>
+                    // Leave out a heading that would have nothing below it
+                    if (projects.length === 0) {
+                        return null
+                    }
+
+                    return (
+                        <AccordionItem key={status} value={status} className={"not-last:border-b-0"}>
+                            <AccordionTrigger
+                                className={"cursor-pointer items-center border-2 border-muted bg-card px-4 py-3 text-2xl font-bold shadow-md hover:bg-card/30 hover:no-underline **:data-[slot=accordion-trigger-icon]:size-6 **:data-[slot=accordion-trigger-icon]:text-foreground"}
+                            >
+                                {ProjectStatus.format(status)}
+                            </AccordionTrigger>
+                            {/* Stay mounted so closed sections are still pre-rendered. The height follows
+                                the content, so a card can expand. The padding keeps card shadows unclipped */}
+                            <AccordionContent keepMounted={true} className={"h-auto px-1 pt-4 pb-6"}>
+                                <ProjectGrid projects={projects}/>
+                            </AccordionContent>
+                        </AccordionItem>
+                    )
+                })}
+            </Accordion>
+        </div>
     )
 }

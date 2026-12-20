@@ -28,7 +28,9 @@ export default function ProjectCard(props: Readonly<Props>): ReactNode {
     return (
         <Card className={"shadow-md ring-2 ring-muted"}>
             <CardHeader className={"min-h-8 content-center items-center"}>
-                <CardTitle>{props.project.name}</CardTitle>
+                <CardTitle>
+                    <h4>{props.project.name}</h4>
+                </CardTitle>
                 {props.project.link && (
                     <CardAction className={"row-span-1 self-center"}>
                         {/* Project Link */}

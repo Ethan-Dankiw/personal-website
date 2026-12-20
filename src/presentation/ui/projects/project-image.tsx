@@ -110,7 +110,13 @@ function  ZoomableImage(props: Readonly<{ screenshot: ProjectScreenshot }>): Rea
                 aria-label={`Enlarge ${props.screenshot.title}`}
                 className={"relative block size-full cursor-zoom-in overflow-hidden rounded-lg bg-muted/50 outline-none after:pointer-events-none after:absolute after:inset-0 after:rounded-lg after:border-2 after:border-muted focus-visible:after:border-ring focus-visible:after:ring-3 focus-visible:after:ring-ring/50 focus-visible:after:ring-inset"}
             >
-                <img src={props.screenshot.source} alt={""} className={"size-full object-contain"}/>
+                <img
+                    src={props.screenshot.source}
+                    alt={props.screenshot.title}
+                    loading={"lazy"}
+                    decoding={"async"}
+                    className={"size-full object-contain"}
+                />
             </DialogTrigger>
             {/* As wide as the image, up to the limits of the screen. The top padding clears the close button */}
             <DialogContent className={"w-max grid-cols-[minmax(0,1fr)] sm:max-w-[min(64rem,calc(100%-2rem))]"}>

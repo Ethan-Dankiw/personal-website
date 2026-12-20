@@ -1,6 +1,7 @@
 /// <reference types="vite/client" />
 import {createRootRoute, HeadContent, Outlet, ScriptOnce, Scripts} from "@tanstack/react-router"
 import type {ReactNode} from 'react'
+import font from "@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url"
 import css from "@/presentation/styles/app.css?url"
 import SiteHeader from "@/presentation/ui/layout/site-header";
 import SiteFooter from "@/presentation/ui/layout/site-footer";
@@ -52,10 +53,28 @@ export const Route = createRootRoute({
                 //
                 title: "Ethan Dankiw",
             },
+            {
+                //
+                name: "author",
+                content: "Ethan Dankiw",
+            },
+            {
+                // Matches the page background, which browsers use to colour their own bars
+                name: "theme-color",
+                content: "#f7f4fd",
+            },
         ],
 
         //
         links: [
+            {
+                // Fetch the font early, so the text does not change shape once it arrives
+                rel: 'preload',
+                as: 'font',
+                type: 'font/woff2',
+                href: font,
+                crossOrigin: 'anonymous'
+            },
             {
                 //
                 rel: 'stylesheet',
@@ -66,7 +85,10 @@ export const Route = createRootRoute({
                 rel: 'icon',
                 type: 'image/svg+xml',
                 href: '/favicon.svg'
-            }
+            },
+            {rel: 'icon', sizes: '48x48', href: '/favicon.ico'},
+            {rel: 'apple-touch-icon', href: '/apple-touch-icon.png'},
+            {rel: 'manifest', href: '/site.webmanifest'}
         ],
     })
 })
@@ -87,7 +109,7 @@ function RootShell(props: Readonly<RootShellProps>): ReactNode {
     // Reason: Title is already inside the route properties
     // noinspection HtmlRequiredTitleElement
     return (
-        <html lang={"en"} suppressHydrationWarning={true}>
+        <html lang={"en-AU"} suppressHydrationWarning={true}>
         <head>
             <HeadContent/>
             {/* Colour the page before the first paint */}
