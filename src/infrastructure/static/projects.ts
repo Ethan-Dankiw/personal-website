@@ -13,28 +13,28 @@ export const PROJECTS: readonly Project[] = [
         name: "Rust Minecraft",
         status: "in-progress",
         description: "A Minecraft clone written in Rust, to be rendered with Vulkan. Built with domain-driven design and a hexagonal architecture, and still at an early stage.",
-        tags: [TAGS.rust, TAGS.vulkan],
+        tags: [TAGS.rust, TAGS.vulkan, TAGS.personal],
     },
     {
         identifier: "time-keeper",
         name: "TimeKeeper",
         status: "in-progress",
         description: "A command line time tracker that records elapsed time as auditable timestamps. It runs any number of timers at once, and their history can be inspected, corrected and checked for tampering.",
-        tags: [TAGS.rust, TAGS.commandLine],
+        tags: [TAGS.rust, TAGS.commandLine, TAGS.personal],
     },
     {
         identifier: "big-integer",
         name: "BigInteger",
         status: "in-progress",
         description: "A big integer that bit packs 4-bit digits into bytes, shorts, ints and longs, using the longest match first. For example, 6 digits are stored in a short (4 digits) and a byte (2 digits).",
-        tags: [TAGS.java],
+        tags: [TAGS.java, TAGS.personal],
     },
     {
         identifier: "rust-hotkey",
         name: "RustHotkey",
         status: "in-progress",
         description: "A successor to RustMacro with a better project design. Heavily in progress.",
-        tags: [TAGS.rust, TAGS.commandLine],
+        tags: [TAGS.rust, TAGS.commandLine, TAGS.personal],
     },
     {
         identifier: "mocha",
@@ -74,7 +74,7 @@ export const PROJECTS: readonly Project[] = [
             },
         ],
         link: "https://github.com/Ethan-Dankiw/MediaBlocker",
-        tags: [TAGS.rust, TAGS.dbus, TAGS.linux],
+        tags: [TAGS.rust, TAGS.dbus, TAGS.linux, TAGS.personal],
     },
     {
         identifier: "rust-macro",
@@ -82,7 +82,7 @@ export const PROJECTS: readonly Project[] = [
         status: "completed",
         description: "Runs programmed macros on Wayland through a virtual keyboard and mouse. A proof of concept for learning Rust.",
         link: "https://github.com/Ethan-Dankiw/RustMacro",
-        tags: [TAGS.rust, TAGS.linux, TAGS.wayland],
+        tags: [TAGS.rust, TAGS.linux, TAGS.wayland, TAGS.personal],
     },
     {
         identifier: "paxos",
@@ -98,6 +98,6 @@ export const PROJECTS: readonly Project[] = [
         status: "completed",
         description: "The A* pathfinding algorithm implemented in TypeScript and run in the browser.",
         link: "https://github.com/Ethan-Dankiw/AStar",
-        tags: [TAGS.typescript],
+        tags: [TAGS.typescript, TAGS.personal],
     },
 ];
