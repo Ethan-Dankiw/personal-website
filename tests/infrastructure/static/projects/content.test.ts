@@ -21,6 +21,14 @@ describe("static projects content", () => {
         expect(unsafe).toEqual([])
     })
 
+    /** Test that no project lists a tag twice, as its name is used as a key */
+    it("test_projects_content_with_any_tag_and_expect_single_entry", () => {
+        // Find the projects whose tags repeat a name
+        const repeated = PROJECTS.filter(project => new Set(project.tags.map(tag => tag.name)).size !== project.tags.length)
+
+        expect(repeated).toEqual([])
+    })
+
     /** Test that every screenshot points at a file that will be served */
     it("test_projects_content_with_any_screenshot_and_expect_existing_file", () => {
         // Collect the pictures, whether a project has one or many

@@ -14,7 +14,7 @@ const PROJECT: Project = {
     name: "Example",
     description: "An example",
     status: "completed",
-    tags: ["rust", "cli"],
+    tags: [{name: "Rust", category: "language"}, {name: "Command line", category: "platform"}],
     link: "https://github.com/me/example",
 }
 
@@ -74,7 +74,7 @@ describe("structured data description", () => {
             "@type": "SoftwareSourceCode",
             name: "Example",
             codeRepository: "https://github.com/me/example",
-            keywords: "rust, cli",
+            keywords: "Rust, Command line",
         })
     })
 })
