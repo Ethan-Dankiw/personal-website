@@ -114,6 +114,20 @@ export const PROJECTS: readonly Project[] = [
         name: "MochA",
         status: "completed",
         description: "An AI mock interview simulator, built with a team at UniHack 2026. It follows your live code while conducting a voice interview, then scores your performance.",
+        writeUp: {
+            problem: [
+                "Most computer science students can solve an algorithm on a whiteboard, but freeze when they have to think aloud in a real interview, or struggle to explain their choices under scrutiny.",
+                "My team built MochA at UniHack 2026 to practise exactly that: an interviewer that talks to you and watches your code while you write it.",
+            ],
+            design: [
+                "It is a Next.js application written in TypeScript. The interviewer is a language model hosted on Groq, which also turns speech into text, and ElevenLabs gives it a voice. Accounts and scored sessions are stored in SQLite.",
+                "Each message sent to the model includes what is currently in the editor, so it follows the solution as it develops rather than only seeing the final answer. When the timer ends, it grades the session across six categories.",
+                "State is separated into layered React contexts for the session, the code, the interview, speech and the model, so components can communicate without passing props down the tree.",
+            ],
+            lessons: [
+                "I learned to code under pressure, and to make quick decisions about what was necessary for a minimum viable product and what could be pushed back as a quality of life feature.",
+            ],
+        },
         link: "https://github.com/Ethan-Dankiw/MochA",
         image: [
             {
@@ -134,6 +148,21 @@ export const PROJECTS: readonly Project[] = [
         name: "MediaBlocker",
         status: "completed",
         description: "Stops the screen from sleeping while any media player is playing, on Linux with KDE Plasma. A proof of concept for learning Rust.",
+        writeUp: {
+            problem: [
+                "I had recently switched from Windows to Linux, running EndeavourOS with KDE Plasma, and noticed that my screen would still go to sleep while I was watching a video or listening to music. Games blocked it from sleeping, but Spotify, VLC and YouTube tabs did not.",
+                "I decided to use it to learn Rust for the first time, and to build something that blocks sleep whenever any media is playing.",
+            ],
+            design: [
+                "It talks to the desktop over D-Bus. It finds media players through the MPRIS interface they share, and asks the screen saver service to hold off while at least one of them is playing.",
+                "My first version checked every 3 seconds. It now waits for signals instead, so it only does work when a player appears, disappears or changes what it is doing.",
+                "A system tray icon shows whether it is blocking, idle or manually disabled.",
+            ],
+            lessons: [
+                "Shared state was one of the harder parts of this first Rust project.",
+                "So was D-Bus. I did not know it existed, and had thought that processes talked to each other through hosts and ports.",
+            ],
+        },
         image: [
             {
                 source: "/projects/media-blocker-1.png",
@@ -154,6 +183,19 @@ export const PROJECTS: readonly Project[] = [
         name: "RustMacro",
         status: "completed",
         description: "Runs programmed macros on Wayland through a virtual keyboard and mouse. A proof of concept for learning Rust.",
+        writeUp: {
+            problem: [
+                "I wanted an AutoHotkey like application to program macros with, but on Linux, and even more so on Wayland, I could not find one. So I decided to create my own, first for animation cancelling in Stardew Valley.",
+            ],
+            design: [
+                "Wayland does not let a program send input to the real hardware, so RustMacro creates a virtual keyboard and mouse that Linux treats as physical devices.",
+                "Threads read the chosen keyboard and mouse and send their key presses to the main loop, which looks up the macro registered to that key. Macros either run once or repeat until their key is pressed again.",
+            ],
+            lessons: [
+                "I am proud that it actually works. It is janky, but it does the job I designed it for, and I still use it to this day.",
+                "Building it meant dealing with low level input events and handling macros programmatically.",
+            ],
+        },
         image: [
             {
                 source: "/projects/rust-macro-1.png",
@@ -169,6 +211,20 @@ export const PROJECTS: readonly Project[] = [
         name: "Paxos Consensus",
         status: "completed",
         description: "An implementation of the Paxos consensus algorithm for a Distributed Systems course.",
+        writeUp: {
+            problem: [
+                "The assignment for a Distributed Systems course was to have a council agree on a leader using the Paxos algorithm, even when members are slow to reply or their messages are lost.",
+            ],
+            design: [
+                "A name server registers each council member, shares the network configuration and uses heartbeats to drop members that stop responding. The members then run the election between themselves over sockets, and a proposal needs a majority to pass.",
+                "Messages are signed and their contents encrypted with RSA keys exchanged during registration, and are read by a JSON parser I wrote for the project.",
+                "A network simulator gives each member a profile, from reliable through to slow and failing, so the algorithm can be tested against delays and lost messages.",
+            ],
+            lessons: [
+                "The hardest part was getting the network configuration to the council members. I did not want each one to read its own copy, since a member could become isolated if its configuration drifted.",
+                "Instead, the name server holds the available hosts and ports. Members request one, and the others are told how to reach the new member.",
+            ],
+        },
         image: [
             {
                 source: "/projects/paxos-1.png",
@@ -193,7 +249,19 @@ export const PROJECTS: readonly Project[] = [
         identifier: "a-star",
         name: "A* Pathfinding",
         status: "completed",
-        description: "The A* pathfinding algorithm implemented in TypeScript and run in the browser.",
+        description: "An attempt at the A* pathfinding algorithm, written from scratch in TypeScript and run in the browser.",
+        writeUp: {
+            problem: [
+                "I set out to create A* without any external resources: no Google, no nothing. It may not be perfect, but I built up a path finding algorithm incrementally.",
+            ],
+            design: [
+                "It runs in the browser, drawing a grid of walls on a canvas and searching from the start to the goal, and then from the goal back to the start.",
+                "At each step it moves to the unexplored neighbour closest to the goal in a straight line. It does not yet count the distance already travelled, which full A* needs to guarantee the shortest path, so the two searches can find routes of different lengths.",
+            ],
+            lessons: [
+                "I would redesign it to be more user friendly. Rather than painting the whole path at once, it would let you step through the algorithm and see which cells have been explored, which are queued, and in what order they will be explored next.",
+            ],
+        },
         image: [
             {
                 source: "/projects/astar-1.png",
