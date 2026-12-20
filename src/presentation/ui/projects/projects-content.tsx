@@ -11,14 +11,13 @@ import ProjectGrid from "@/presentation/ui/projects/project-grid";
 
 type Props = {
     projects: readonly Project[]
-    /** Drawn above the sections */
-    children?: ReactNode
 }
 
-export default function ProjectSections(props: Readonly<Props>): ReactNode {
+/** Draw the projects in a section for each status */
+export default function ProjectsContent(props: Readonly<Props>): ReactNode {
     return (
-        <div className={"space-y-8"}>
-            {props.children}
+        <>
+            {props.projects.length === 0 && <p className={"text-muted-foreground"}>No project has that combination of tags.</p>}
 
             {/* Every section starts open, and they open and close independently */}
             <Accordion multiple={true} defaultValue={[...ProjectStatus.ALL]} className={"gap-8"}>
@@ -47,6 +46,6 @@ export default function ProjectSections(props: Readonly<Props>): ReactNode {
                     )
                 })}
             </Accordion>
-        </div>
+        </>
     )
 }

@@ -1,5 +1,5 @@
 import {createFileRoute} from '@tanstack/react-router'
-import ContactSection from "@/presentation/ui/contact/contact-section";
+import ContactPage from "@/presentation/ui/contact/contact-page";
 import {CONTACTS} from "@/infrastructure/static/contacts";
 import {pageHead} from "@/presentation/tanstack/router/page-head";
 import {contactData} from "@/presentation/tanstack/router/structured-data";
@@ -15,5 +15,5 @@ export const Route = createFileRoute('/contact')({
 })
 
 function RouteComponent() {
-    return <ContactSection contacts={CONTACTS}/>
+    return <ContactPage contacts={CONTACTS}/>
 }

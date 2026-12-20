@@ -1,5 +1,5 @@
 import {createFileRoute, notFound} from '@tanstack/react-router'
-import ProjectDetails from "@/presentation/ui/projects/project-details";
+import ProjectPage from "@/presentation/ui/projects/project-page";
 import {PROJECTS} from "@/infrastructure/static/projects";
 import {pageHead} from "@/presentation/tanstack/router/page-head";
 import {projectData} from "@/presentation/tanstack/router/structured-data";
@@ -36,5 +36,5 @@ export const Route = createFileRoute('/projects_/$identifier')({
 })
 
 function RouteComponent() {
-    return <ProjectDetails project={Route.useLoaderData()}/>
+    return <ProjectPage project={Route.useLoaderData()}/>
 }

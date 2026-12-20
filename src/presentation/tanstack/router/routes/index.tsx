@@ -1,5 +1,5 @@
 import {createFileRoute} from '@tanstack/react-router'
-import HomeHeroSection from "@/presentation/ui/home/hero-section";
+import HomePage from "@/presentation/ui/home/home-page";
 import {pageHead} from "@/presentation/tanstack/router/page-head";
 import {profileData} from "@/presentation/tanstack/router/structured-data";
 import {CONTACTS} from "@/infrastructure/static/contacts";
@@ -15,7 +15,5 @@ export const Route = createFileRoute('/')({
 })
 
 function RouteComponent() {
-    return (
-        <HomeHeroSection />
-    )
+    return <HomePage/>
 }

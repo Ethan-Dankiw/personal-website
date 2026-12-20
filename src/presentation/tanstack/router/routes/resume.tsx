@@ -1,5 +1,5 @@
 import {createFileRoute} from '@tanstack/react-router'
-import ResumeSection from "@/presentation/ui/resume/resume-section";
+import ResumePage from "@/presentation/ui/resume/resume-page";
 import {pageHead} from "@/presentation/tanstack/router/page-head";
 
 export const Route = createFileRoute('/resume')({
@@ -12,5 +12,5 @@ export const Route = createFileRoute('/resume')({
 })
 
 function RouteComponent() {
-    return <ResumeSection />
+    return <ResumePage/>
 }
