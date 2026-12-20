@@ -71,6 +71,25 @@ export const PROJECTS: readonly Project[] = [
         name: "RustHotkey",
         status: "in-progress",
         description: "A successor to RustMacro with a better project design. Heavily in progress.",
+        writeUp: {
+            problem: [
+                "I wanted an AutoHotkey like application that I could use to program macros, but on Linux, and even more so on Wayland, I could not find any existing software. So I decided to create my own. The macros I use were first made for Stardew Valley, mainly for animation cancelling, and grew over time.",
+                "RustMacro was my first attempt, a proof of concept for learning Rust that I only ever intended to work on my own machine. RustHotkey is a fresh start with a proper design.",
+            ],
+            design: [
+                "It is a Rust workspace split into domain, application, infrastructure and command line crates. Unsafe code is forbidden, and unwrapping, panicking and unchecked indexing are errors.",
+                "Events from the Linux kernel arrive as three plain numbers, which are turned into strongly typed keys, pointer movements and scrolls. Anything that is not understood is kept as it was, so converting back never loses information and it can still be passed on.",
+                "The details of the kernel matter. It can report that it dropped events, after which the tracked state of keys can no longer be trusted, and its high resolution scroll events are deliberately left uninterpreted, as they would count every scroll twice.",
+                "Listening is a port that covers every device at once and only reports what the devices emit, leaving interpretation to whatever receives it, along with a handle that can stop it from another thread.",
+                "So far the input, device and identity types and the listener port are built, with over 200 tests. The adapter that reads from real devices and the command line itself come next.",
+            ],
+            lessons: [
+                "RustMacro felt too simple. Lots of things were hard coded and there was no room to expand, registering macros felt clunky, and I was logging with println because I did not know about loggers yet. The architecture was object oriented rather than domain oriented, so files were scattered everywhere.",
+                "Threading was done haphazardly. I attempted an event bus, but used it with a single consumer, when an event bus is best suited to many producers and many consumers. It was also limited to reading one mouse and one keyboard, so I could not use two keyboards, or a mouse on its own.",
+                "I also want a better way to program the macros themselves, since relative mouse movement alone only goes so far.",
+                "This time I am putting more thought into making it expandable, and designing with a GUI in mind.",
+            ],
+        },
         tags: [TAGS.rust, TAGS.commandLine, TAGS.personal],
     },
     {
