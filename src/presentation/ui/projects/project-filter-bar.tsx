@@ -9,6 +9,8 @@ import {cn} from "@/presentation/shadcn/lib/utils";
 type Props = {
     /** Every tag that can be chosen */
     available: readonly ProjectTag[]
+    /** The tags worth choosing next, along with those chosen */
+    offered: readonly ProjectTag[]
     /** The tags chosen now */
     selected: ProjectFilter
     /** How many projects pass the filter, out of how many */
@@ -36,11 +38,10 @@ export default function ProjectFilterBar(props: Readonly<Props>): ReactNode {
                     <span>Filter<span className={"sr-only md:not-sr-only"}> by tag</span></span>
                 </h2>
 
-                {names.length > 0 && (
-                    <Button variant={"ghost"} onClick={() => props.onChange([])}>
+                {/* Keeps its space while hidden, so the card does not change height */}
+                    <Button variant={"ghost"} className={cn(names.length === 0 && "invisible")} onClick={() => props.onChange([])}>
                         Clear<span className={"sr-only md:not-sr-only"}> filters</span>
                     </Button>
-                )}
 
                 {/* A narrow screen folds the tags away, so the projects stay near the top */}
                 <Button
@@ -54,34 +55,40 @@ export default function ProjectFilterBar(props: Readonly<Props>): ReactNode {
                 </Button>
             </div>
 
-            <div id={panel} className={cn("gap-4 p-4 md:grid md:grid-cols-2", open ? "grid" : "hidden")}>
-                        {ProjectTagCategory.ALL.map(category => {
-                            const tags = props.available.filter(tag => tag.category === category)
+            <div id={panel} className={cn("gap-3 p-4 md:grid", open ? "grid" : "hidden")}>
+                    {ProjectTagCategory.ALL.map(category => {
+                    // Leave out a category that nothing uses
+                    if (!props.available.some(tag => tag.category === category)) return null
 
-                            // Leave out a category that nothing uses
-                            return tags.length > 0 && (
-                                <fieldset key={category}>
-                                    <legend className={"mb-2 text-sm text-muted-foreground"}>{ProjectTagCategory.format(category)}</legend>
-                                    <div className={"flex flex-wrap gap-2"}>
-                                        {tags.map(tag => {
-                                            const chosen = names.includes(tag.name)
+                    const tags = props.offered.filter(tag => tag.category === category)
 
-                                            return (
-                                                <Button
-                                                    key={tag.name}
-                                                    variant={chosen ? "default" : "outline"}
-                                                    aria-pressed={chosen}
-                                                    onClick={() => toggle(tag.name)}
-                                                >
-                                                    {chosen && <Check aria-hidden={true}/>}
-                                                    {tag.name}
-                                                </Button>
-                                            )
-                                        })}
-                                    </div>
-                                </fieldset>
-                            )
-                        })}
+                    return (
+                        <fieldset key={category}>
+                            <legend className={"mb-2 text-sm text-muted-foreground"}>{ProjectTagCategory.format(category)}</legend>
+                            {/* As tall as one row of tags even when empty, so the card holds still */}
+                            <div className={"flex min-h-8 flex-wrap items-center gap-2 pointer-coarse:min-h-11"}>
+                                {tags.length === 0 && <span className={"text-sm text-muted-foreground"}>None with these tags</span>}
+                                {tags.map(tag => {
+                                    const chosen = names.includes(tag.name)
+
+                                    return (
+                                        <Button
+                                            key={tag.name}
+                                            variant={chosen ? "default" : "outline"}
+                                            aria-pressed={chosen}
+                                            // The tick sits in the padding, so choosing a tag does not widen it
+                                            className={"relative border-2 px-5"}
+                                            onClick={() => toggle(tag.name)}
+                                        >
+                                            {chosen && <Check aria-hidden={true} className={"absolute left-1 size-3.5"}/>}
+                                            {tag.name}
+                                        </Button>
+                                    )
+                                })}
+                            </div>
+                        </fieldset>
+                    )
+                })}
             </div>
 
             {/* Always present, so that changes are announced */}

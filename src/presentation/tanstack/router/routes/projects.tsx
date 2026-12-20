@@ -40,6 +40,10 @@ function RouteComponent() {
     const selected = ProjectFilter.from(loaded && tags ? tags.split(",") : [], AVAILABLE_TAGS)
     const projects = PROJECTS.filter(project => ProjectFilter.matches(selected, project))
 
+    // A chosen tag stays on offer, so that it can always be dropped
+    const offered = AVAILABLE_TAGS
+        .filter(tag => selected.includes(tag) || ProjectFilter.offers(selected, tag, PROJECTS))
+
     // Keep the choice in the address, without adding to the history or moving the page
     const change = (names: readonly string[]) => void navigate({
         search: names.length > 0 ? {tags: names.join(",")} : {},
@@ -55,6 +59,7 @@ function RouteComponent() {
 
                 <ProjectFilterBar
                     available={AVAILABLE_TAGS}
+                    offered={offered}
                     selected={selected}
                     shown={projects.length}
                     total={PROJECTS.length}

@@ -22,4 +22,17 @@ export const ProjectFilter = {
 
         return filter.every(chosen => filter.some(tag => tag.category === chosen.category && names.has(tag.name)))
     },
+
+    /**
+     * Find whether choosing the tag as well would show any project that has it
+     *
+     * The tags already chosen from its own category are set aside, as they only widen the choice
+     */
+    offers(filter: ProjectFilter, tag: ProjectTag, projects: readonly Project[]): boolean {
+        const others = filter.filter(chosen => chosen.category !== tag.category)
+
+        return projects.some(project =>
+            ProjectFilter.matches(others, project) && project.tags.some(used => used.name === tag.name)
+        )
+    },
 } as const

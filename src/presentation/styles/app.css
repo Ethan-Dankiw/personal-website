@@ -195,6 +195,8 @@
     html {
         /* Safari takes the colour around the notch and its toolbar from here too */
         @apply bg-background font-mono;
+        /* Keeps room for the scrollbar, so pages do not shift sideways as they grow and shrink */
+        scrollbar-gutter: stable;
     }
 }
 /*
