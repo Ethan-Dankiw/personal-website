@@ -3,11 +3,11 @@ import {ProjectTag} from "@/domain/projects/project-tag";
 import {ProjectTagCategory} from "@/domain/projects/project-tag-category";
 import {Badge} from "@/presentation/shadcn/components/ui/badge";
 
-/** Represents how each category is drawn: what it is built with is filled, the rest outlined */
-const VARIANTS: Readonly<Record<ProjectTagCategory, "secondary" | "outline">> = {
-    language: "secondary",
+/** Represents how each category is drawn: what it is built with has a colour of its own, context is outlined */
+const VARIANTS: Readonly<Record<ProjectTagCategory, "default" | "secondary" | "tertiary" | "outline">> = {
+    language: "default",
     technology: "secondary",
-    platform: "secondary",
+    platform: "tertiary",
     context: "outline",
 }
 
