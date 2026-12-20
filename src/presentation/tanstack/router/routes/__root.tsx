@@ -1,6 +1,6 @@
 /// <reference types="vite/client" />
-import {createRootRoute, HeadContent, Outlet, ScriptOnce, Scripts} from "@tanstack/react-router"
-import type {ReactNode} from 'react'
+import {createRootRoute, HeadContent, Outlet, ScriptOnce, Scripts, useLocation} from "@tanstack/react-router"
+import {type ReactNode, useEffect, useRef} from 'react'
 import font from "@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url"
 import css from "@/presentation/styles/app.css?url"
 import SiteHeader from "@/presentation/ui/layout/site-header";
@@ -137,13 +137,33 @@ function RootShell(props: Readonly<RootShellProps>): ReactNode {
  * @constructor
  */
 function RootComponent(): ReactNode {
+    const path = useLocation({select: location => location.pathname})
+    const previousPath = useRef(path)
+    const main = useRef<HTMLElement>(null)
+
+    // Move to the new page's contents after navigating, as a full page load would
+    useEffect(() => {
+        if (previousPath.current === path) return
+
+        previousPath.current = path
+        main.current?.focus({preventScroll: true})
+    }, [path])
+
     return (
         <>
+            {/* The first stop for keyboard users, shown only while focused */}
+            <a
+                href={"#main-content"}
+                className={"sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:bg-card focus:px-4 focus:py-2"}
+            >
+                Skip to content
+            </a>
+
             {/* Page Header */}
             <SiteHeader/>
 
             {/* Page Contents */}
-            <main className={"mx-auto w-full max-w-6xl flex-1 px-4 py-16"}>
+            <main ref={main} id={"main-content"} tabIndex={-1} className={"mx-auto w-full max-w-6xl flex-1 px-4 py-16"}>
                 <Outlet/>
             </main>
 

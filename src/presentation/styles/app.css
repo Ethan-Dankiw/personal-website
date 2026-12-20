@@ -196,3 +196,40 @@
         @apply font-mono;
     }
 }
+/*
+ * One clear keyboard focus outline everywhere. It is left unlayered so it wins over the
+ * components' own faint rings, and it stays visible in forced colour modes
+ */
+:focus-visible {
+    outline: 2px solid var(--primary-highlight);
+    outline-offset: 2px;
+}
+
+/* The footer is purple, where the usual outline colour would not show */
+footer :focus-visible {
+    outline-color: var(--footer-foreground);
+}
+
+/* Draw inside the edge where the parent clips anything outside it */
+[data-slot="carousel-content"] :focus-visible,
+[data-slot="accordion-trigger"]:focus-visible {
+    outline-offset: -2px;
+}
+
+/* The page body takes focus after navigation, which needs no outline */
+main:focus,
+main:focus-visible {
+    outline: none;
+}
+
+/* Stop movement for visitors who ask for less of it */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 1ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 1ms !important;
+        scroll-behavior: auto !important;
+    }
+}
