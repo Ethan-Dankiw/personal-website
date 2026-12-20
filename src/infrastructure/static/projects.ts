@@ -64,6 +64,23 @@ export const PROJECTS: readonly Project[] = [
         name: "Big Integer",
         status: "in-progress",
         description: "A big integer that bit packs 4-bit digits into bytes, shorts, ints and longs, using the longest match first. For example, 6 digits are stored in a short (4 digits) and a byte (2 digits).",
+        writeUp: {
+            problem: [
+                "I tutored Applied Data Structures (COMP 2026), an online course at Adelaide University, where the first coding assignment was to create a big integer class that could store numbers of any length, then add, subtract, multiply and divide them. I wanted to give it a go myself.",
+                "Most students used an array list of integers with one digit in each. A digit is at most 9, which is 1001 in binary and needs only 4 bits, so 28 of the 32 bits in every integer were always going to be zero. I wanted to use bit shifting to store the digits more efficiently.",
+                "Packing 8 digits into each integer is not enough on its own, since a 9th digit would need a second integer that is mostly empty. So I wanted the data type to change with the number of digits: 9 digits become an integer and a byte, leaving only 4 bits unused.",
+            ],
+            design: [
+                "Each digit is packed into 4 bits, so a byte holds 2 digits, a short holds 4, an int holds 8 and a long holds 16. A shared abstract buffer handles the validation and counting, and each size only implements how digits are moved in and out with shifts and masks.",
+                "A number is split into as many longs as possible, and whatever is left over goes into an int, a short and a byte as needed, so only as many buffers are used as the digits require.",
+                "So far the four buffer types are built and tested, and numbers can be created from strings. Addition is only partly written: it does not yet keep the final carry or handle numbers of different lengths.",
+            ],
+            lessons: [
+                "Addition is where this design costs the most. I am no longer working with plain integers, so each digit has to be extracted from its data type before it can be added, and the result may need different types from the numbers going in. A 7 digit number is held in two shorts, but if adding to it makes 8 digits, they should merge into a single integer.",
+                "That is the trade-off: the design is more complex, in exchange for using less memory.",
+                "If I did it again, I would not use a generic abstract buffer class, since it stores the digits as boxed primitives. I would also write it in a catalogue style rather than a registry style, where the choice between implementations is fixed at compile time instead of being made at runtime.",
+            ],
+        },
         tags: [TAGS.java, TAGS.personal],
     },
     {
