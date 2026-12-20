@@ -120,9 +120,11 @@ export const PROJECTS: readonly Project[] = [
                 "My team built MochA at UniHack 2026 to practise exactly that: an interviewer that talks to you and watches your code while you write it.",
             ],
             design: [
-                "It is a Next.js application written in TypeScript. The interviewer is a language model hosted on Groq, which also turns speech into text, and ElevenLabs gives it a voice. Accounts and scored sessions are stored in SQLite.",
-                "Each message sent to the model includes what is currently in the editor, so it follows the solution as it develops rather than only seeing the final answer. When the timer ends, it grades the session across six categories.",
-                "State is separated into layered React contexts for the session, the code, the interview, speech and the model, so components can communicate without passing props down the tree.",
+                "MochA is a Next.js application in TypeScript, built by a team over a weekend. My part was the code editor, the chat with the interviewer and most of what connects the two.",
+                "I put the Monaco editor in the browser with its own light and dark themes, then built the chat sidebar beside it. Each message carries the current contents of the editor, so the interviewer follows the solution as it develops rather than only seeing the final answer.",
+                "For voice, I used layered React contexts with small bridges between them: a finished transcription is sent as a chat message, and each reply is handed to text to speech. None of the three has to know about the others. The timer works the same way, so starting it opens the interview and running out asks for a grade.",
+                "Behind that, I loaded LeetCode questions into SQLite so one can be picked by difficulty, and built signing in with server functions and a signed session cookie, along with a context that updates the page as soon as someone logs in or out.",
+                "My teammates started the voice features and the timer, and built the progress tracking and profile page, among other things.",
             ],
             lessons: [
                 "I learned to code under pressure, and to make quick decisions about what was necessary for a minimum viable product and what could be pushed back as a quality of life feature.",
