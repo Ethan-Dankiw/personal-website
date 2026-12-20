@@ -3,7 +3,6 @@ import {Link} from "@tanstack/react-router";
 import {ArrowLeft, SquareArrowUpRightExit} from "lucide-react";
 import type {Project} from "@/domain/projects/project";
 import {ProjectStatus} from "@/domain/projects/project-status";
-import {Badge} from "@/presentation/shadcn/components/ui/badge";
 import {buttonVariants} from "@/presentation/shadcn/components/ui/button";
 import {cn} from "@/presentation/shadcn/lib/utils";
 import ProjectTags from "@/presentation/ui/projects/project-tags";
@@ -50,7 +49,14 @@ export default function ProjectOverview(props: Readonly<Props>): ReactNode {
             <p className={"text-muted-foreground"}>{project.description}</p>
 
             <div className={"flex flex-wrap items-center gap-2"}>
-                <Badge>{ProjectStatus.format(project.status)}</Badge>
+                {/* The status is not a tag, so it is plain text beside a dot, filled once completed */}
+                <span className={"mr-1 flex items-center gap-1.5 border-r-2 border-muted pr-3 text-sm text-muted-foreground"}>
+                    <span
+                        aria-hidden={true}
+                        className={cn("size-2 rounded-full border-2 border-primary-highlight", project.status === "completed" && "bg-primary-highlight")}
+                    />
+                    {ProjectStatus.format(project.status)}
+                </span>
                 <ProjectTags tags={project.tags}/>
             </div>
         </header>
