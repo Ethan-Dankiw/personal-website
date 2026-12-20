@@ -14,7 +14,7 @@ import {
     AccordionTrigger
 } from "@/presentation/shadcn/components/ui/accordion";
 import {Project} from "@/domain/projects/project";
-import {Badge} from "@/presentation/shadcn/components/ui/badge";
+import ProjectTags from "@/presentation/ui/projects/project-tags";
 import {buttonVariants} from "@/presentation/shadcn/components/ui/button";
 import {SquareArrowUpRightExit} from "lucide-react";
 import ProjectImage from "@/presentation/ui/projects/project-image";
@@ -75,9 +75,7 @@ export default function ProjectCard(props: Readonly<Props>): ReactNode {
                         <AccordionContent className={"flex flex-col px-(--card-spacing) pb-4"} keepMounted={true}>
                             <p className={"text-muted-foreground"}>{props.project.description}</p>
                             <div className={"flex flex-row flex-wrap gap-2"}>
-                                {props.project.tags.map(tag => (
-                                    <Badge key={tag} variant={"secondary"} className={"capitalize"}>{tag}</Badge>
-                                ))}
+                                <ProjectTags tags={props.project.tags}/>
                             </div>
                             <Link
                                 to={"/projects/$identifier"}

@@ -1,4 +1,5 @@
 import type {Project} from "@/domain/projects/project";
+import {TAGS} from "@/infrastructure/static/project-tags";
 
 
 /**
@@ -12,28 +13,28 @@ export const PROJECTS: readonly Project[] = [
         name: "Rust Minecraft",
         status: "in-progress",
         description: "A Minecraft clone written in Rust, to be rendered with Vulkan. Built with domain-driven design and a hexagonal architecture, and still at an early stage.",
-        tags: ["rust", "vulkan"],
+        tags: [TAGS.rust, TAGS.vulkan],
     },
     {
         identifier: "time-keeper",
         name: "TimeKeeper",
         status: "in-progress",
         description: "A command line time tracker that records elapsed time as auditable timestamps. It runs any number of timers at once, and their history can be inspected, corrected and checked for tampering.",
-        tags: ["rust", "cli"],
+        tags: [TAGS.rust, TAGS.commandLine],
     },
     {
         identifier: "big-integer",
         name: "BigInteger",
         status: "in-progress",
         description: "A big integer that bit packs 4-bit digits into bytes, shorts, ints and longs, using the longest match first. For example, 6 digits are stored in a short (4 digits) and a byte (2 digits).",
-        tags: ["java", "bit packing"],
+        tags: [TAGS.java],
     },
     {
         identifier: "rust-hotkey",
         name: "RustHotkey",
         status: "in-progress",
         description: "A successor to RustMacro with a better project design. Heavily in progress.",
-        tags: ["rust", "cli"],
+        tags: [TAGS.rust, TAGS.commandLine],
     },
     {
         identifier: "mocha",
@@ -53,7 +54,7 @@ export const PROJECTS: readonly Project[] = [
                 description: "The same landing page after switching to the dark theme.",
             },
         ],
-        tags: ["typescript", "next auth", "next.js", "ai", "hackathon"],
+        tags: [TAGS.typescript, TAGS.nextJs, TAGS.sqlite, TAGS.hackathon],
     },
     {
         identifier: "media-blocker",
@@ -73,7 +74,7 @@ export const PROJECTS: readonly Project[] = [
             },
         ],
         link: "https://github.com/Ethan-Dankiw/MediaBlocker",
-        tags: ["rust", "linux"],
+        tags: [TAGS.rust, TAGS.dbus, TAGS.linux],
     },
     {
         identifier: "rust-macro",
@@ -81,7 +82,7 @@ export const PROJECTS: readonly Project[] = [
         status: "completed",
         description: "Runs programmed macros on Wayland through a virtual keyboard and mouse. A proof of concept for learning Rust.",
         link: "https://github.com/Ethan-Dankiw/RustMacro",
-        tags: ["rust", "linux", "wayland"],
+        tags: [TAGS.rust, TAGS.linux, TAGS.wayland],
     },
     {
         identifier: "paxos",
@@ -89,7 +90,7 @@ export const PROJECTS: readonly Project[] = [
         status: "completed",
         description: "An implementation of the Paxos consensus algorithm for a Distributed Systems course.",
         link: "https://github.com/Ethan-Dankiw/2025DS-Assignment03",
-        tags: ["java", "distributed systems"],
+        tags: [TAGS.java, TAGS.university],
     },
     {
         identifier: "a-star",
@@ -97,6 +98,6 @@ export const PROJECTS: readonly Project[] = [
         status: "completed",
         description: "The A* pathfinding algorithm implemented in TypeScript and run in the browser.",
         link: "https://github.com/Ethan-Dankiw/AStar",
-        tags: ["typescript", "algorithms"],
+        tags: [TAGS.typescript],
     },
 ];

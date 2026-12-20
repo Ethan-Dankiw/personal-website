@@ -1,5 +1,6 @@
 import type {Contact} from "@/domain/contact/contact";
 import type {Project} from "@/domain/projects/project";
+import {ProjectTag} from "@/domain/projects/project-tag";
 import {SITE_URL} from "@/presentation/tanstack/router/page-head";
 
 /** Represents the vocabulary the descriptions are written in */
@@ -40,7 +41,7 @@ function sourceCode(project: Project) {
         name: project.name,
         description: project.description,
         codeRepository: project.link,
-        keywords: project.tags.join(", "),
+        keywords: project.tags.map(ProjectTag.format).join(", "),
         author: {"@type": "Person", name: "Ethan Dankiw"},
     }
 }

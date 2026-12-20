@@ -7,6 +7,7 @@ import {ProjectStatus} from "@/domain/projects/project-status";
 import {Badge} from "@/presentation/shadcn/components/ui/badge";
 import {buttonVariants} from "@/presentation/shadcn/components/ui/button";
 import {cn} from "@/presentation/shadcn/lib/utils";
+import ProjectTags from "@/presentation/ui/projects/project-tags";
 import {ZoomableImage} from "@/presentation/ui/projects/project-image";
 
 /** Represents the headings of a write-up, in the order they are read */
@@ -42,10 +43,8 @@ export default function ProjectDetails(props: Readonly<Props>): ReactNode {
                 <p className={"text-muted-foreground"}>{project.description}</p>
 
                 <div className={"flex flex-wrap items-center gap-2"}>
-                    <Badge variant={"outline"}>{ProjectStatus.format(project.status)}</Badge>
-                    {project.tags.map(tag => (
-                        <Badge key={tag} variant={"secondary"} className={"capitalize"}>{tag}</Badge>
-                    ))}
+                    <Badge>{ProjectStatus.format(project.status)}</Badge>
+                    <ProjectTags tags={project.tags}/>
                 </div>
 
                 {project.link && (

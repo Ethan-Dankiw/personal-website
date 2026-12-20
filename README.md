@@ -67,6 +67,8 @@ writeUp: {
 },
 ```
 
+Tags are listed once in `src/infrastructure/static/project-tags.ts`, each with a category: language, technology, platform or context. Subjects such as algorithms belong in the write-up.
+
 A project without a `link` is shown without one, which is how private repositories are listed.
 
 ## Deploying
