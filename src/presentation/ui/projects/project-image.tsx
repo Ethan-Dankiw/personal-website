@@ -100,7 +100,7 @@ function ImageCarousel(props: Readonly<{ screenshots: readonly ProjectScreenshot
                         type={"button"}
                         aria-label={`${paused ? "Play" : "Pause"} ${props.name} slideshow`}
                         onClick={() => setPaused(!paused)}
-                        className={"flex size-6 cursor-pointer items-center justify-center rounded-full text-muted-foreground"}
+                        className={"flex size-6 pointer-coarse:size-9 cursor-pointer items-center justify-center rounded-full text-muted-foreground"}
                     >
                         {paused ? <Play aria-hidden={true} strokeWidth={1} className={"size-3.5 fill-current"}/> : <Pause aria-hidden={true} strokeWidth={1} className={"size-3.5 fill-current"}/>}
                     </button>
@@ -113,8 +113,8 @@ function ImageCarousel(props: Readonly<{ screenshots: readonly ProjectScreenshot
                             onClick={() => api?.scrollTo(index)}
                             // Both widths change at the same rate, so together they never do
                         className={cn(
-                            "group/circle flex h-6 cursor-pointer items-center justify-center rounded-full transition-[width] duration-300",
-                            index === selected ? "w-7" : "w-6"
+                            "group/circle flex h-6 pointer-coarse:h-9 cursor-pointer items-center justify-center rounded-full transition-[width] duration-300",
+                            index === selected ? "w-7 pointer-coarse:w-9" : "w-6 pointer-coarse:w-8"
                         )}
                         >
                             <span
@@ -148,13 +148,13 @@ function  ZoomableImage(props: Readonly<{ screenshot: ProjectScreenshot }>): Rea
                 />
             </DialogTrigger>
             {/* As wide as the image, up to the limits of the screen. The top padding clears the close button */}
-            <DialogContent className={"w-max grid-cols-[minmax(0,1fr)] sm:max-w-[min(64rem,calc(100%-2rem))]"}>
+            <DialogContent className={"max-h-[calc(100dvh-2rem)] w-max grid-cols-[minmax(0,1fr)] overflow-y-auto sm:max-w-[min(64rem,calc(100%-2rem))]"}>
                 {/* Takes the width the image gives it, so a long description does not widen the popout */}
-                <DialogHeader className={"w-0 min-w-full pr-8"}>
+                <DialogHeader className={"w-0 min-w-full pr-8 pointer-coarse:pr-12"}>
                     <DialogTitle>{props.screenshot.title}</DialogTitle>
                 </DialogHeader>
                 <div className={"bg-card shadow-md rounded-lg"}>
-                    <img src={props.screenshot.source} alt={props.screenshot.title} className={"mx-auto max-h-[80vh] max-w-full object-contain"}/>
+                    <img src={props.screenshot.source} alt={props.screenshot.title} className={"mx-auto max-h-[60dvh] max-w-full object-contain"}/>
                 </div>
                 {/* The footer reaches past the padding on both sides, hence the extra 2rem */}
                 <DialogFooter className={"w-0 min-w-[calc(100%+2rem)] flex-col!"}>
