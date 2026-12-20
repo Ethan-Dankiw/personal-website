@@ -19,7 +19,27 @@ export const PROJECTS: readonly Project[] = [
         identifier: "time-keeper",
         name: "TimeKeeper",
         status: "in-progress",
-        description: "A command line time tracker that records elapsed time as auditable timestamps. It runs any number of timers at once, and their history can be inspected, corrected and checked for tampering.",
+        description: "A command line time tracker, being built to record elapsed time as auditable timestamps. It is designed to run any number of timers at once, and to let their history be inspected, corrected and checked for tampering.",
+        writeUp: {
+            problem: [
+                "I wanted something simple for tracking time from the command line. I should be able to pause partway through, go and do something else, whether that is tracked or not, and resume where I left off without the pause counting towards the total. Several timers should be able to run at once.",
+                "I also wanted to see how the time was spent, not just how much. A single 2 hour block means something different from 8 separate blocks of 15 minutes, so each timer keeps an audit history. What has been logged can never be changed, and every correction is logged as well.",
+                "Finally, timers and their history should be saved to disk, so that I could restart my computer, or move them to another machine, and carry on as if nothing had happened.",
+            ],
+            design: [
+                "It is a Rust workspace split into domain, application, infrastructure, presentation and bootstrap crates, following domain-driven design and a hexagonal architecture. Dependencies only point inwards and the domain has none at all, which a script checks in continuous integration.",
+                "The compiler and Clippy enforce the rules I care most about: unsafe code is forbidden, and unwrapping, unchecked arithmetic and unchecked casts are errors. Time is stored as whole nanoseconds, with no floating point.",
+                "Entries are found by identifier or name using exact, prefix and then full text matching. A settings file chooses the order, and every problem in it is reported at once rather than one at a time. When more than one entry matches, the search returns all of them instead of guessing.",
+                "No timer counts up in the background every second. The design only stores system timestamps and works out the duration from them, so running many timers at once costs nothing extra.",
+                "The system clock cannot be trusted on its own, so the plan is to record the boot clock alongside it and mark a period as disputed when the two disagree. Each entry will also carry its own SHA-256 hash chain.",
+                "So far the time and identity types, the search, the settings loading and the command definitions are built, with over 900 tests. The command line itself, saving and the history come next.",
+            ],
+            lessons: [
+                "Configuration was much harder than I anticipated. I had to decide which options the application would actually use, read them into a raw form that is parsed but not yet verified, and write my own parser for the file.",
+                "I started with TOML and switched to JSON, which I believe suits a configuration built around objects. It also leaves the option of saving the settings to, or downloading them from, a server later, since JSON is what HTTP APIs usually use.",
+                "Next time I would build the core of the system first, with the configuration hard coded, and only write a configuration loader and parser once something was working.",
+            ],
+        },
         tags: [TAGS.rust, TAGS.commandLine, TAGS.personal],
     },
     {
