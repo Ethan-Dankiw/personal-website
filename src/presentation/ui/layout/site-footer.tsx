@@ -1,5 +1,4 @@
 import {ReactNode} from "react";
-import {Link} from "@tanstack/react-router";
 import {buttonVariants} from "@/presentation/shadcn/components/ui/button";
 import {cn} from "@/presentation/shadcn/lib/utils";
 import GithubIcon from "@/presentation/ui/icons/github-icon";
@@ -37,7 +36,7 @@ export default function SiteFooter(props: Readonly<Props>): ReactNode {
         <footer className={"border-t-2 border-primary-border"}>
             <div className={"flex w-full flex-col"}>
                 {/* Social Links */}
-                <section className={"flex justify-center bg-footer-1 p-4 w-full"}>
+                <section className={"flex justify-center bg-footer-1 dark:bg-footer-2 p-4 w-full"}>
                     <nav>
                         <ul className={"flex flex-row flex-wrap justify-center gap-4"}>
                             {SOCIAL_ORDER.flatMap(kind => props.contacts.filter(contact => contact.kind === kind)).map(contact => (
@@ -57,45 +56,8 @@ export default function SiteFooter(props: Readonly<Props>): ReactNode {
                     </nav>
                 </section>
 
-                {/* Additional Links and Information */}
-                {/*<section className={"flex justify-center bg-primary/60 p-4 w-full"}>*/}
-                <section className={"flex justify-center bg-footer-2 p-4 w-full"}>
-                    <nav>
-                        {/* Legal Links */}
-                        <ul className={"flex flex-row flex-wrap justify-center gap-4"}>
-                            <li>
-                                {/* Legal */}
-                                <Link to={"/"} className={FOOTER_LINK}>
-                                    Legal
-                                </Link>
-                            </li>
-                            <li>
-                                {/* Terms & Conditions */}
-                                <Link to={"/"} className={FOOTER_LINK}>
-                                    Terms & Conditions
-                                </Link>
-                            </li>
-                            <li>
-                                {/* Privacy Policy */}
-                                <Link to={"/"} className={FOOTER_LINK}>
-                                    Privacy Policy
-                                </Link>
-                            </li>
-                            <li>
-                                {/* Cookies */}
-                                <Link to={"/"} className={FOOTER_LINK}>
-                                    Cookies
-                                </Link>
-                            </li>
-                        </ul>
-
-                        {/* TODO */}
-                        {/* Useful Links */}
-                    </nav>
-                </section>
-
                 {/* Copyright Information */}
-                <section className={"flex justify-center bg-footer-3 p-4 w-full"}>
+                <section className={"flex justify-center bg-footer-2 dark:bg-footer-3 p-4 w-full"}>
                     <div className={"flex flex-row flex-wrap justify-center gap-x-8 text-footer-foreground"}>
                         <p>Copyright &copy; 2026 Ethan Dankiw</p>
                         <p>All rights reserved</p>
