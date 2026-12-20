@@ -1,4 +1,5 @@
 import React from "react"
+import {THEME_COLOURS} from "@/presentation/ui/theme/theme-colour";
 import {ThemeContext} from "@/presentation/ui/theme/theme-context";
 import {Theme} from "@/domain/theme/theme";
 import {ThemePreference} from "@/domain/theme/theme-preference";
@@ -69,7 +70,12 @@ export function ThemeProvider(props: Readonly<ThemeProviderProps>): React.ReactN
 
         const root = document.documentElement;
         const dark = theme === "dark";
-        const colour = () => root.classList.toggle("dark", dark);
+        const colour = () => {
+            root.classList.toggle("dark", dark);
+
+            // Recolour the browser's own bars to match
+            document.querySelector('meta[name="theme-color"]')?.setAttribute("content", THEME_COLOURS[theme]);
+        };
 
         root.setAttribute("data-theme-preference", preference);
 

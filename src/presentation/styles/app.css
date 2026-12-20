@@ -193,7 +193,8 @@
     }
 
     html {
-        @apply font-mono;
+        /* Safari takes the colour around the notch and its toolbar from here too */
+        @apply bg-background font-mono;
     }
 }
 /*

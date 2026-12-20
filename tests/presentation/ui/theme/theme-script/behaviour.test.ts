@@ -4,7 +4,7 @@ import {getThemeScript} from "@/presentation/ui/theme/theme-script"
 
 /** Run the script against a stand-in page, reporting what it did to it */
 function run(stored: string | null | Error, deviceIsDark: boolean) {
-    const page = {dark: false, preference: ""}
+    const page = {dark: false, preference: "", barColour: ""}
 
     // Only the parts of the browser the script touches
     const localStorage = {
@@ -14,6 +14,8 @@ function run(stored: string | null | Error, deviceIsDark: boolean) {
         },
     }
     const document = {
+        createElement: () => ({name: "", content: ""}),
+        head: {appendChild: (meta: {content: string}) => page.barColour = meta.content},
         documentElement: {
             classList: {toggle: (_: string, on: boolean) => page.dark = on},
             setAttribute: (_: string, value: string) => page.preference = value,
@@ -33,7 +35,7 @@ describe("theme script behaviour", () => {
         const page = run(null, false)
 
         // Check the colours and the named preference
-        expect(page).toEqual({dark: false, preference: "system"})
+        expect(page).toEqual({dark: false, preference: "system", barColour: "#f8f4fe"})
     })
 
     /** Test that nothing saved on a dark device shows the dark theme */
@@ -42,7 +44,7 @@ describe("theme script behaviour", () => {
         const page = run(null, true)
 
         // Check the colours and the named preference
-        expect(page).toEqual({dark: true, preference: "system"})
+        expect(page).toEqual({dark: true, preference: "system", barColour: "#11101c"})
     })
 
     /** Test that unknown saved text on a dark device shows the dark theme */
@@ -51,7 +53,7 @@ describe("theme script behaviour", () => {
         const page = run("sepia", true)
 
         // Check the colours and the named preference
-        expect(page).toEqual({dark: true, preference: "system"})
+        expect(page).toEqual({dark: true, preference: "system", barColour: "#11101c"})
     })
 
     /** Test that refused storage on a dark device shows the dark theme */
@@ -60,7 +62,7 @@ describe("theme script behaviour", () => {
         const page = run(new Error("access denied"), true)
 
         // Check the colours and the named preference
-        expect(page).toEqual({dark: true, preference: "system"})
+        expect(page).toEqual({dark: true, preference: "system", barColour: "#11101c"})
     })
 
 

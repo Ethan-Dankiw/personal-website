@@ -58,11 +58,6 @@ export const Route = createRootRoute({
                 name: "author",
                 content: "Ethan Dankiw",
             },
-            {
-                // Matches the page background, which browsers use to colour their own bars
-                name: "theme-color",
-                content: "#f7f4fd",
-            },
         ],
 
         //
