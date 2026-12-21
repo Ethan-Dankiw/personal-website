@@ -11,7 +11,7 @@ export default function ResumeIntroduction(): ReactNode {
         // Stays in view while the page scrolls past the document
         <aside className={"space-y-6 lg:sticky lg:top-8"}>
             <div className={"space-y-4"}>
-                <h1 className={"text-4xl font-bold"}>Resumé</h1>
+                <h1 className={"text-4xl font-bold"}>Résumé</h1>
 
                 {/* Accent Rule */}
                 <span aria-hidden={true} className={"block h-1 w-16 rounded-full bg-tertiary-highlight"}/>

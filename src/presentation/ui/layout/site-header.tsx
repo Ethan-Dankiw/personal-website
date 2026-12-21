@@ -36,7 +36,7 @@ export default function SiteHeader(): ReactNode {
                         </li>
                         <li>
                             <Link to={"/resume"} activeOptions={{exact: true}} className={cn(HEADER_LINK, "text-secondary-link", ACTIVE_UNDERLINE)}>
-                                Resumé
+                                Résumé
                             </Link>
                         </li>
                         <li>

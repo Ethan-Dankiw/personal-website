@@ -18,7 +18,7 @@ export default function HomeContent(): ReactNode {
             {/* View Resume */}
             <Link to={"/resume"} className={cn(buttonVariants({variant: "secondary", size: "lg"}), "gap-2")}>
                 <FileText/>
-                <span>Resumé</span>
+                <span>Résumé</span>
             </Link>
 
             {/* Goto Contacts Page */}

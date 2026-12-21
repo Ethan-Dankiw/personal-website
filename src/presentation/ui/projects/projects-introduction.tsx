@@ -50,7 +50,7 @@ export default function ProjectsIntroduction(props: Readonly<Props>): ReactNode 
                     )}
                     <Link to={"/resume"} className={cn(buttonVariants({variant: "ghost"}), "w-full justify-start gap-2")}>
                         <FileText/>
-                        <span>Read my resumé</span>
+                        <span>Read my résumé</span>
                     </Link>
                     <Link to={"/contact"} className={cn(buttonVariants({variant: "ghost"}), "w-full justify-start gap-2")}>
                         <Mail/>

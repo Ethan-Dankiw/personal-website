@@ -18,7 +18,7 @@ export default function ResumeContent(): ReactNode {
                     href={RESUME_PATH}
                     target={"_blank"}
                     rel={"noopener noreferrer"}
-                    aria-label={"Open the resumé in a new tab"}
+                    aria-label={"Open the résumé in a new tab"}
                     className={buttonVariants({variant: "ghost", size: "icon"})}
                 >
                     <ExternalLink/>
@@ -29,7 +29,7 @@ export default function ResumeContent(): ReactNode {
             <object
                 data={RESUME_PATH}
                 type={"application/pdf"}
-                aria-label={"Ethan Dankiw's Resumé"}
+                aria-label={"Ethan Dankiw's Résumé"}
                 className={"block aspect-[1/1.414] w-full"}
             >
                 {/* Shown where the browser cannot display a PDF, as on many phones */}
