@@ -3,7 +3,7 @@ import {THEME_COLOURS} from "@/presentation/ui/theme/theme-colour";
 /**
  * Write the script that colours the page before the application has loaded
  *
- * It also creates the `theme-color` element, which React must not own, as its value changes here
+ * It also creates the `theme-colour` element, which React must not own, as its value changes here
  *
  * It repeats the rule of ThemePreference.resolve, because it runs before any module can be imported
  *

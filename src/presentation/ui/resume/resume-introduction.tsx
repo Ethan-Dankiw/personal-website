@@ -5,7 +5,7 @@ import {buttonVariants} from "@/presentation/shadcn/components/ui/button";
 import {cn} from "@/presentation/shadcn/lib/utils";
 import {DOWNLOAD_NAME, RESUME_PATH} from "@/presentation/ui/resume/resume-file";
 
-/** Draw what the resumé is, with the ways to take it away or read further */
+/** Draw what the résumé is, with the ways to take it away or read further */
 export default function ResumeIntroduction(): ReactNode {
     return (
         // Stays in view while the page scrolls past the document

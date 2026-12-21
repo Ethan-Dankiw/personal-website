@@ -37,7 +37,7 @@ export default defineConfig(({mode}) => {
             devtools(),
             tanstackStart({
                 router: {
-                    // Prerendering needs to know it too, so the pages and the sitemap are not prefixed twice
+                    // Pre-rendering needs to know it too, so the pages and the sitemap are not prefixed twice
                     basepath: base.replace(/\/$/, ""),
                     entry: "presentation/tanstack/router/router.tsx",
                     routesDirectory: "presentation/tanstack/router/routes",
@@ -49,7 +49,7 @@ export default defineConfig(({mode}) => {
                 ],
                 ...(siteUrl && {sitemap: {host: new URL(siteUrl).origin}}),
                 prerender: {
-                    // Switch to true to enable prerendering
+                    // Switch to true to enable pre-rendering
                     enabled: true,
 
                     // Disable if you need pages to be at `/page.html` instead of `/page/index.html`

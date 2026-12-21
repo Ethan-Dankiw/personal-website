@@ -22,7 +22,7 @@ describe("local storage theme preference store saving", () => {
         const storage = memoryStorage({"theme-preference": "dark"})
         const store = new LocalStorageThemePreferenceStore(() => storage)
 
-        // Save over it
+        // Save it
         store.save("light")
 
         // Only the new choice remains

@@ -4,7 +4,7 @@ import {buttonVariants} from "@/presentation/shadcn/components/ui/button";
 import {cn} from "@/presentation/shadcn/lib/utils";
 import {DOWNLOAD_NAME, RESUME_PATH} from "@/presentation/ui/resume/resume-file";
 
-/** Draw the resumé itself */
+/** Draw the résumé itself */
 export default function ResumeContent(): ReactNode {
     return (
         // Document Viewer

@@ -1,6 +1,6 @@
 # Personal Website
 
-My portfolio: who I am, the projects I have worked on, my resumé and how to get in touch.
+My portfolio: who I am, the projects I have worked on, my résumé and how to get in touch.
 
 It is a static site. Every page is pre-rendered at build time, so there is no server or database to run.
 
@@ -50,21 +50,21 @@ public/             Files served as they are, such as images and the resumé
 
 ## Changing the content
 
-| To change         | Edit                                      |
-|-------------------|-------------------------------------------|
-| Projects          | `src/infrastructure/static/projects.ts`   |
-| Contact details   | `src/infrastructure/static/contacts.ts`   |
-| Resumé            | Replace `public/resume.pdf`               |
-| Project pictures  | Add them to `public/projects/`, then list them in `projects.ts` |
+| To change        | Edit                                                            |
+|------------------|-----------------------------------------------------------------|
+| Projects         | `src/infrastructure/static/projects.ts`                         |
+| Contact details  | `src/infrastructure/static/contacts.ts`                         |
+| Resumé           | Replace `public/resume.pdf`                                     |
+| Project pictures | Add them to `public/projects/`, then list them in `projects.ts` |
 
 Each project has its own page at `/projects/<identifier>`. Give a project a `writeUp` to add to it, where every part is optional and holds a list of paragraphs:
 
 ```ts
 writeUp: {
-    problem: ["What it is for."],
-    design: ["How it is put together.", "A second paragraph."],
-    lessons: ["What I learned."],
-},
+    problem: ["What it is for."];
+    design: ["How it is put together.", "A second paragraph."];
+    lessons: ["What I learned."];
+}
 ```
 
 Tags are listed once in `src/infrastructure/static/project-tags.ts`, each with a category: language, technology, platform or context. Subjects such as algorithms belong in the write-up.
