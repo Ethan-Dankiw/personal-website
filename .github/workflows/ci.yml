@@ -55,7 +55,10 @@ jobs:
       group: promote
       cancel-in-progress: false
     steps:
+      # The whole history, as git cannot tell the push moves forwards without the commit the branch is on
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       # A plain push only moves the branch forwards, so a commit that is not built on the last one is refused
       - run: git push origin "${GITHUB_SHA}:refs/heads/deployment"
