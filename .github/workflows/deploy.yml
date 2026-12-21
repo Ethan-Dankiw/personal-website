@@ -1,0 +1,55 @@
+name: Deploy
+
+# Started by the CI workflow once a commit has passed and been promoted, or by hand from the Actions tab
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Deploy to GitHub Pages
+    # Only the deployment branch is published, however the run was started
+    if: github.ref == 'refs/heads/deployment'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Publishing needs more than the workflow's read access
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    # Two deploys at once could leave the older one live
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # The address and base path of the site are repository variables, as they are not secret
+      - run: pnpm build
+        env:
+          VITE_SITE_URL: ${{ vars.VITE_SITE_URL }}
+          VITE_BASE_PATH: ${{ vars.VITE_BASE_PATH }}
+          VITE_GOOGLE_SITE_VERIFICATION: ${{ vars.VITE_GOOGLE_SITE_VERIFICATION }}
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/client
+
+      - id: deployment
+        uses: actions/deploy-pages@v4

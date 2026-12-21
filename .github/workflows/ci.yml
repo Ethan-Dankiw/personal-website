@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main, deployment]
+    branches: [main]
   pull_request:
 
 # The workflow only reads the code
@@ -39,49 +39,28 @@ jobs:
 
       - run: pnpm build
 
-  # Only the deployment branch is published, once the checks have passed
-  deploy:
-    name: Deploy to GitHub Pages
+  # Moves the deployment branch to the commit that passed, so it only ever holds checked code
+  promote:
+    name: Promote to deployment
     needs: check
-    if: github.event_name == 'push' && github.ref == 'refs/heads/deployment'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-    # Publishing needs more than the workflow's read access
+    timeout-minutes: 5
+    # Moving a branch needs write access, and starting the deploy needs the right to run workflows
     permissions:
-      contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    # Two deploys at once could leave the older one live
+      contents: write
+      actions: write
+    # Two promotions at once could race to move the branch
     concurrency:
-      group: pages
+      group: promote
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v7
 
-      - uses: pnpm/action-setup@v6
+      # A plain push only moves the branch forwards, so a commit that is not built on the last one is refused
+      - run: git push origin "${GITHUB_SHA}:refs/heads/deployment"
 
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 22
-          cache: pnpm
-
-      - run: pnpm install --frozen-lockfile
-
-      # The address and base path of the site are repository variables, as they are not secret
-      - run: pnpm build
+      # A push made with the built in token starts no workflows, but a manual run does. It runs on the deployment branch, which is the only branch Pages accepts
+      - run: gh workflow run deploy.yml --ref deployment
         env:
-          VITE_SITE_URL: ${{ vars.VITE_SITE_URL }}
-          VITE_BASE_PATH: ${{ vars.VITE_BASE_PATH }}
-          VITE_GOOGLE_SITE_VERIFICATION: ${{ vars.VITE_GOOGLE_SITE_VERIFICATION }}
-
-      - uses: actions/configure-pages@v5
-
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist/client
-
-      - id: deployment
-        uses: actions/deploy-pages@v4
+          GH_TOKEN: ${{ github.token }}
