@@ -34,7 +34,8 @@ jobs:
 
       - run: pnpm typecheck
 
-      - run: pnpm test
+      # Files share workers here to save start up time, which locally stays isolated
+      - run: pnpm test --no-isolate
 
       - run: pnpm build
 
