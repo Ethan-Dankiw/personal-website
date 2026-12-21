@@ -15,8 +15,7 @@ export default function ContactIntroduction(): ReactNode {
                 <span aria-hidden={true} className={"block h-1 w-16 rounded-full bg-tertiary-highlight"}/>
 
                 <p className={"text-muted-foreground"}>
-                    Have a question about one of my projects, or an opportunity you want to talk about? Pick
-                    whichever suits you.
+                    Have a question about a project, or an opportunity to discuss? Use whichever suits you.
                 </p>
             </div>
 
