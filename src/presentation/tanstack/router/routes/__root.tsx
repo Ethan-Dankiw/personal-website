@@ -21,6 +21,9 @@ import {TanStackRouterDevtools} from "@tanstack/react-router-devtools";
 /** Represents the place the theme preference is kept, created once for the application */
 const store = new LocalStorageThemePreferenceStore(() => window.localStorage);
 
+/** Represents the code Google Search Console gives to prove the site is owned, which is only set once deployed */
+const GOOGLE_VERIFICATION: string | undefined = import.meta.env.VITE_GOOGLE_SITE_VERIFICATION?.trim() || undefined
+
 /**
  *
  */
@@ -59,6 +62,8 @@ export const Route = createRootRoute({
                 name: "author",
                 content: "Ethan Dankiw",
             },
+            // Left out until a code is set, so development builds do not claim the site
+            ...(GOOGLE_VERIFICATION ? [{name: "google-site-verification", content: GOOGLE_VERIFICATION}] : []),
         ],
 
         //

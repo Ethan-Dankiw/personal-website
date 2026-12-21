@@ -75,6 +75,7 @@ jobs:
         env:
           VITE_SITE_URL: ${{ vars.VITE_SITE_URL }}
           VITE_BASE_PATH: ${{ vars.VITE_BASE_PATH }}
+          VITE_GOOGLE_SITE_VERIFICATION: ${{ vars.VITE_GOOGLE_SITE_VERIFICATION }}
 
       - uses: actions/configure-pages@v5
 
