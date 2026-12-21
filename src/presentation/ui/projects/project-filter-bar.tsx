@@ -66,7 +66,7 @@ export default function ProjectFilterBar(props: Readonly<Props>): ReactNode {
                                             variant={chosen ? "default" : "outline"}
                                             aria-pressed={chosen}
                                             // The tick sits in the padding, so choosing a tag does not widen it
-                                            className={"relative border-2 px-5"}
+                                            className={"relative border-2 px-2"}
                                             onClick={() => toggle(tag.name)}
                                         >
                                             {chosen && <Check aria-hidden={true} className={"absolute left-1 size-3.5"}/>}
