@@ -244,7 +244,7 @@ export const PROJECTS: readonly Project[] = [
                 description: "Another council member answering each proposal with a promise, accepting the leader and then learning the result.",
             },
         ],
-        link: "https://github.com/Ethan-Dankiw/2025DS-Assignment03",
+        link: "https://github.com/Ethan-Dankiw/paxos-consensus-algorithm",
         tags: [TAGS.java, TAGS.university],
     },
     {
